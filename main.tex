@@ -8,6 +8,9 @@
 \usepackage{graphicx}
 \usepackage{array}
 \usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
 \usepackage{xcolor}
 \usepackage{colortbl}
 \usepackage{enumitem}
@@ -84,17 +87,24 @@
 % ------------------------------------------------------------------
 Esta práctica aplica técnicas de elicitación y análisis de requisitos al caso del proyecto de fin de curso, el sistema PVIA. La elicitación obtiene los requisitos de las partes interesadas y de otras fuentes; el análisis los clasifica, los prioriza y resuelve los conflictos entre ellos antes de especificarlos~\cite{iso29148,ireb2022,pohl2025}.
 
-El informe se organiza según los productos que pide la práctica:
+El informe se organiza así:
 \begin{itemize}
-	\item Sección~\ref{sec:evidencias}: evidencias de la elicitación en campo.
+	\item Sección~\ref{sec:marco-pvia}: contexto y delimitación del sistema PVIA.
+	\item Sección~\ref{sec:evidencias}: planificación y evidencias de la elicitación en campo.
 	\item Sección~\ref{sec:requisitos}: requisitos candidatos clasificados, con su fuente.
 	\item Sección~\ref{sec:partes}: análisis de partes interesadas actualizado después del campo.
 	\item Sección~\ref{sec:moscow}: priorización preliminar con MoSCoW.
 	\item Sección~\ref{sec:conflictos}: conflictos entre requisitos y estrategia de resolución.
+	\item Sección~\ref{sec:metas}: actores e intenciones para el modelo de metas i* 2.0.
 \end{itemize}
 
 % ------------------------------------------------------------------
-\section{Evidencias de elicitación}\label{sec:evidencias}
+% Contexto y delimitación: el archivo trae su propio \section
+% ------------------------------------------------------------------
+\seccion{01-marco-pvia}
+
+% ------------------------------------------------------------------
+\section{Elicitación de requisitos}\label{sec:evidencias}
 % ------------------------------------------------------------------
 \seccion{evidencias}
 
@@ -117,6 +127,11 @@ El informe se organiza según los productos que pide la práctica:
 \section{Conflictos entre requisitos}\label{sec:conflictos}
 % ------------------------------------------------------------------
 \seccion{conflictos}
+
+% ------------------------------------------------------------------
+\section{Modelo de metas i* 2.0}\label{sec:metas}
+% ------------------------------------------------------------------
+\seccion{04-actores-intenciones-istar}
 
 % ------------------------------------------------------------------
 \bibliographystyle{IEEEtran}

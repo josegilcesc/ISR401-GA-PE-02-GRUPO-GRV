@@ -17,6 +17,11 @@ Grupo GRV:
 ├── main.tex            archivo principal del informe
 ├── referencias.bib     referencias en estilo IEEE
 ├── main.pdf            PDF compilado
+├── secciones/
+│   ├── 01-marco-pvia.tex                  contexto y delimitación del sistema (Gilces)
+│   ├── evidencias.tex                     planificación de la elicitación e instrumentos (Robinson)
+│   ├── 04-actores-intenciones-istar.tex   actores e intenciones para i* 2.0 (Gilces)
+│   └── istar-pvia-base.drawio             fuente editable del modelo i* en draw.io (Gilces)
 └── figuras/            logos de la carátula
 ```
 
@@ -29,7 +34,7 @@ Grupo GRV:
 | Compilador | `pdflatex` + `bibtex` (TeX Live 2024 o posterior, o MiKTeX) |
 | Archivo principal | `main.tex` |
 | Bibliografía | `referencias.bib` con BibTeX, estilo `IEEEtran` |
-| Paquetes | `inputenc`, `fontenc`, `lmodern`, `babel`, `geometry`, `graphicx`, `array`, `longtable`, `xcolor`, `colortbl`, `enumitem`, `fancyhdr`, `url`, `hyperref`; todos vienen en TeX Live completo, en MiKTeX y en Overleaf |
+| Paquetes | `inputenc`, `fontenc`, `lmodern`, `babel`, `geometry`, `graphicx`, `array`, `longtable`, `tabularx`, `booktabs`, `float`, `xcolor`, `colortbl`, `enumitem`, `fancyhdr`, `url`, `hyperref`; todos vienen en TeX Live completo, en MiKTeX y en Overleaf |
 
 Desde la carpeta del repositorio clonado:
 
