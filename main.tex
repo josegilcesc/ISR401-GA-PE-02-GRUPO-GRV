@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.2cm,right=2.2cm,headsep=0.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.12}
+\graphicspath{{figuras/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\definecolor{cabecera}{RGB}{220,232,222}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small GA-PE-02 -- Elicitación y análisis de requisitos (PVIA)}
+\fancyhead[R]{\small ISR-401 -- Grupo GRV}
+\fancyfoot[C]{\small \thepage}
+
+% Incluye una sección si su archivo ya existe en secciones/.
+% Mientras el integrante responsable no la suba, aparece como pendiente.
+\newcommand{\seccion}[1]{%
+  \InputIfFileExists{secciones/#1.tex}{}{\textit{Sección en elaboración.}}}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Carátula
+% ------------------------------------------------------------------
+\begin{titlepage}
+	\centering
+	\begin{minipage}[c]{0.22\textwidth}\centering
+		\includegraphics[height=3.4cm]{logo-uteq.png}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.52\textwidth}\centering
+		{\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[6pt]
+		Facultad de Ciencias de la Computación\\
+		Carrera de Software
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.22\textwidth}\centering
+		\includegraphics[height=3.4cm]{logo-fcc.png}
+	\end{minipage}
+
+	\vspace*{\fill}
+	{\large Asignatura: Ingeniería de Requerimientos (ISR-401)}\\[18pt]
+	{\LARGE\bfseries Práctica experimental:\\[6pt] elicitación y análisis de requisitos}\\[10pt]
+	{\large GA-PE-02 (PE-U2)}\\[14pt]
+	{\large Caso del PFC: Sistema PVIA, Plataforma de Ventas con Módulo de\\ Recomendación para establecimientos de suministros eléctricos de Quevedo}
+	\vspace*{\fill}
+
+	{\large\bfseries Integrantes (Grupo GRV)}\\[6pt]
+	Gilces Carranza José Ignacio\\
+	Robinson Espinoza Jeanpierre\\
+	Vélez Vinces Jostin Gustavo
+	\vspace*{\fill}
+
+	\begin{tabular}{rl}
+		\textbf{Docente:} & Ing. Gleiston Cicerón Guerrero Ulloa, PhD\\
+		\textbf{Paralelo:} & B\\
+		\textbf{Fecha de entrega:} & 5 de diciembre de 2026\\
+	\end{tabular}
+
+	\vspace{1cm}
+	{\large Quevedo -- Ecuador}\\
+	{\large Periodo académico 2026--2027}
+\end{titlepage}
+
+% ------------------------------------------------------------------
+\section{Introducción}
+% ------------------------------------------------------------------
+Esta práctica aplica técnicas de elicitación y análisis de requisitos al caso del proyecto de fin de curso, el sistema PVIA. La elicitación obtiene los requisitos de las partes interesadas y de otras fuentes; el análisis los clasifica, los prioriza y resuelve los conflictos entre ellos antes de especificarlos~\cite{iso29148,ireb2022,pohl2025}.
+
+El informe se organiza según los productos que pide la práctica:
+\begin{itemize}
+	\item Sección~\ref{sec:evidencias}: evidencias de la elicitación en campo.
+	\item Sección~\ref{sec:requisitos}: requisitos candidatos clasificados, con su fuente.
+	\item Sección~\ref{sec:partes}: análisis de partes interesadas actualizado después del campo.
+	\item Sección~\ref{sec:moscow}: priorización preliminar con MoSCoW.
+	\item Sección~\ref{sec:conflictos}: conflictos entre requisitos y estrategia de resolución.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Evidencias de elicitación}\label{sec:evidencias}
+% ------------------------------------------------------------------
+\seccion{evidencias}
+
+% ------------------------------------------------------------------
+\section{Requisitos candidatos}\label{sec:requisitos}
+% ------------------------------------------------------------------
+\seccion{requisitos}
+
+% ------------------------------------------------------------------
+\section{Partes interesadas actualizadas}\label{sec:partes}
+% ------------------------------------------------------------------
+\seccion{partes_interesadas}
+
+% ------------------------------------------------------------------
+\section{Priorización con MoSCoW}\label{sec:moscow}
+% ------------------------------------------------------------------
+\seccion{priorizacion}
+
+% ------------------------------------------------------------------
+\section{Conflictos entre requisitos}\label{sec:conflictos}
+% ------------------------------------------------------------------
+\seccion{conflictos}
+
+% ------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}
