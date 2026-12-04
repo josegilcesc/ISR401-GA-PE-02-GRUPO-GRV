@@ -22,7 +22,8 @@ Grupo GRV:
 │   ├── evidencias.tex                     planificación de la elicitación e instrumentos (Robinson)
 │   ├── 04-actores-intenciones-istar.tex   actores e intenciones para i* 2.0 (Gilces)
 │   ├── istar-pvia-base.drawio             fuente editable del modelo i* en draw.io (Gilces)
-│   └── casos_uso.tex                      diagrama de casos de uso y especificación de CU-02, CU-06 y CU-08 (Vélez)
+│   ├── casos_uso.tex                      diagrama de casos de uso y especificación de CU-02, CU-06 y CU-08 (Vélez)
+│   └── historias_bdd.tex                  cinco historias de usuario en BDD, evaluación INVEST y caso de mal uso MU-01 (Vélez)
 ├── modelos/
 │   └── casos-de-uso-pvia-pe02.mdj         fuente editable del diagrama de casos de uso en StarUML (Vélez)
 └── figuras/

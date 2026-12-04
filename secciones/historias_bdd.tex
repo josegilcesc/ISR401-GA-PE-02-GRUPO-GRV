@@ -1,0 +1,172 @@
+% GA-PE-02 - Historias de usuario en BDD, evaluación INVEST y caso de mal uso
+% Responsable: Vélez Vinces Jostin Gustavo
+% HU-01 a HU-05 derivadas de CU-02, CU-04, CU-06 y CU-08; MU-01 sobre CU-02
+
+\newcommand{\gk}[1]{\textbf{#1}}
+
+Esta sección expresa parte de los casos de uso de la Sección~\ref{sec:casos-uso} como historias de usuario. Cada historia sigue la forma \emph{Como} [rol], \emph{quiero} [funcionalidad], \emph{para} [beneficio]~\cite{cohn2004}, y sus criterios de aceptación se escriben como escenarios de desarrollo guiado por comportamiento (BDD) con las palabras clave \gk{Dado}, \gk{Y}, \gk{Cuando} y \gk{Entonces}, de modo que cada escenario se pueda convertir en una prueba. Las historias cubren casos de uso distintos de los que el grupo trabajó en el taller FORM-TL-03 (búsqueda y sugerencia de complementos).
+
+\begin{table}[H]
+\centering
+\caption{Historias de usuario y su origen.}
+\label{tab:hu-origen}
+\begin{tabular}{|L{1.3cm}|L{5.6cm}|L{3.6cm}|L{4.0cm}|}
+\hline
+\rowcolor{cabecera}\textbf{HU} & \textbf{Título} & \textbf{Caso de uso} & \textbf{Fuente en la E1}\\ \hline
+HU-01 & Vender con el precio de la categoría del cliente & CU-02 (flujo básico) & AL-3, ADM-01\\ \hline
+HU-02 & Facturar a la razón social correcta & CU-02 (flujo A2) & ADM-01, perspectiva legal\\ \hline
+HU-03 & Ofrecer el pedido del producto exacto & CU-04 & AL-5, RE-02, ADM-01, CAJ-01\\ \hline
+HU-04 & Revisar la rotación mensual & CU-06 & AL-7, SH-02, ADM-01\\ \hline
+HU-05 & Registrar los nombres locales de un producto & CU-08 & AL-1, AL-2, SH-05, CAJ-01\\ \hline
+\end{tabular}
+\end{table}
+
+Para abreviar, CAJ-01, CAJ-02 y ADM-01 se refieren a las actas ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02 y ACTA-ELI-ADM-01 de la E1 de la PVIA.
+
+% ---------------------------------------------------------------------------
+\subsection{Historias de usuario}
+
+\subsubsection*{HU-01: Vender con el precio de la categoría del cliente}
+
+\begin{center}
+\begin{tabular}{|L{2.4cm}|L{12.4cm}|}
+\hline
+\textbf{Como} & cajera-vendedora (SH-01),\\ \hline
+\textbf{quiero} & que la venta tome el precio de la categoría que el cliente tiene registrada: cliente final, integrador o especial,\\ \hline
+\textbf{para} & no tener que recordar de memoria tres listas de precio mientras atiendo sola el mostrador.\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+	\item[Escenario 1: cliente integrador.] \gk{Dado} que el cliente está registrado con la categoría integrador \gk{Y} el contactor tiene precio de integrador en el sistema contable, \gk{Cuando} la cajera agrega el contactor a la venta de ese cliente, \gk{Entonces} el sistema muestra el precio de integrador del contactor.
+	\item[Escenario 2: cliente sin registro.] \gk{Dado} que el cliente no está registrado, \gk{Cuando} la cajera registra la venta, \gk{Entonces} el sistema aplica el precio de cliente final.
+	\item[Escenario 3: proforma.] \gk{Dado} que la cajera registra una proforma con dos productos, \gk{Cuando} la confirma, \gk{Entonces} el sistema la guarda con los precios de la categoría del cliente \gk{Y} las existencias de los dos productos no cambian (propuesta del grupo, flujo A1 de CU-02).
+\end{description}
+
+\subsubsection*{HU-02: Facturar a la razón social correcta}
+
+\begin{center}
+\begin{tabular}{|L{2.4cm}|L{12.4cm}|}
+\hline
+\textbf{Como} & cajera-vendedora (SH-01),\\ \hline
+\textbf{quiero} & elegir entre las razones sociales registradas de un cliente antes de confirmar la venta,\\ \hline
+\textbf{para} & evitar anulaciones y notas de crédito cuando el cliente compra para una de sus varias haciendas o empresas.\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+	\item[Escenario 1: varias razones sociales.] \gk{Dado} que el cliente tiene registradas dos razones sociales, \gk{Cuando} la cajera lo identifica en la venta, \gk{Entonces} el sistema lista las dos razones sociales \gk{Y} no selecciona ninguna por ella.
+	\item[Escenario 2: una sola razón social.] \gk{Dado} que el cliente tiene una sola razón social, \gk{Cuando} la cajera lo identifica, \gk{Entonces} el sistema la usa sin pedir una elección.
+	\item[Escenario 3: sin elección.] \gk{Dado} que el cliente tiene varias razones sociales \gk{Y} la cajera no eligió ninguna, \gk{Cuando} intenta confirmar la venta, \gk{Entonces} el sistema no la confirma e indica que falta la razón social.
+\end{description}
+
+\subsubsection*{HU-03: Ofrecer el pedido del producto exacto}
+
+\begin{center}
+\begin{tabular}{|L{2.4cm}|L{12.4cm}|}
+\hline
+\textbf{Como} & vendedor nuevo (SH-04),\\ \hline
+\textbf{quiero} & que, si el producto que pide el cliente está agotado, el sistema me ofrezca registrar su pedido para 24 a 48 horas,\\ \hline
+\textbf{para} & no perder la venta ni ofrecer un sustituto que pueda dañar el equipo del cliente.\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+	\item[Escenario 1: producto agotado.] \gk{Dado} que el presostato pedido tiene cero existencias, \gk{Cuando} el vendedor lo agrega a la venta, \gk{Entonces} el sistema lo identifica como agotado \gk{Y} ofrece registrar el pedido del mismo presostato.
+	\item[Escenario 2: el cliente acepta esperar.] \gk{Dado} que el sistema ofreció el pedido, \gk{Cuando} el vendedor lo registra con los datos de contacto que el cliente autoriza, \gk{Entonces} el pedido queda pendiente con el código exacto del producto \gk{Y} la gerente lo ve entre los pedidos por atender.
+	\item[Escenario 3: sin sustitución automática.] \gk{Dado} que hay productos con características equivalentes al agotado, \gk{Cuando} el sistema ofrece el pedido, \gk{Entonces} muestra los equivalentes solo como información \gk{Y} no cambia el producto de la venta (RE-02).
+\end{description}
+
+\subsubsection*{HU-04: Revisar la rotación mensual}
+
+\begin{center}
+\begin{tabular}{|L{2.4cm}|L{12.4cm}|}
+\hline
+\textbf{Como} & gerente o administradora (SH-02),\\ \hline
+\textbf{quiero} & ver cuántas unidades de cada producto se vendieron en un mes junto con sus existencias actuales,\\ \hline
+\textbf{para} & decidir qué pedir a los proveedores en la reposición.\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+	\item[Escenario 1: mes con ventas.] \gk{Dado} que en noviembre se confirmaron ventas de bombas y de filtros, \gk{Cuando} la gerente pide el reporte de rotación de noviembre, \gk{Entonces} el sistema muestra las unidades vendidas de cada producto en ese mes \gk{Y} sus existencias actuales.
+	\item[Escenario 2: proformas excluidas.] \gk{Dado} que en el mes hay proformas que no se convirtieron en venta, \gk{Cuando} el sistema calcula la rotación, \gk{Entonces} no cuenta las unidades de esas proformas.
+	\item[Escenario 3: mes sin ventas.] \gk{Dado} que en el mes elegido no hay ventas confirmadas, \gk{Cuando} la gerente pide el reporte, \gk{Entonces} el sistema informa que no hay datos para ese mes.
+\end{description}
+
+\subsubsection*{HU-05: Registrar los nombres locales de un producto}
+
+\begin{center}
+\begin{tabular}{|L{2.4cm}|L{12.4cm}|}
+\hline
+\textbf{Como} & digitador de inventario (SH-05),\\ \hline
+\textbf{quiero} & asociar a cada producto los nombres locales con que lo piden los clientes,\\ \hline
+\textbf{para} & que cualquier vendedor lo encuentre aunque el cliente no use el nombre técnico.\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+	\item[Escenario 1: nombre nuevo.] \gk{Dado} que el seccionador no tiene nombres locales, \gk{Cuando} el digitador le asocia el nombre \emph{vela}, \gk{Entonces} una búsqueda de \emph{vela} encuentra el seccionador.
+	\item[Escenario 2: nombre compartido.] \gk{Dado} que \emph{automático} ya está asociado al presostato y al contactor, \gk{Cuando} el digitador lo asocia también al relé, \gk{Entonces} el sistema avisa que el nombre ya está en uso \gk{Y} una búsqueda de \emph{automático} presenta los tres productos.
+	\item[Escenario 3: código duplicado.] \gk{Dado} que ya existe un producto con un código, \gk{Cuando} el digitador intenta registrar otro producto con el mismo código, \gk{Entonces} el sistema rechaza el registro \gk{Y} muestra el producto existente.
+\end{description}
+
+% ---------------------------------------------------------------------------
+\subsection{Evaluación con INVEST}
+
+INVEST resume seis cualidades de una buena historia de usuario: independiente, negociable, valiosa, estimable, pequeña (\emph{small}) y verificable (\emph{testable})~\cite{wake2003,cohn2004}. La Tabla~\ref{tab:invest} evalúa las cinco historias. Se marca \emph{Parcial} cuando una cualidad no se cumple del todo y se explica por qué.
+
+\begin{table}[H]
+\centering
+\caption{Evaluación INVEST de las historias de usuario.}
+\label{tab:invest}
+\begin{tabular}{|L{1.2cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|L{4.4cm}|}
+\hline
+\rowcolor{cabecera}\textbf{HU} & \textbf{I} & \textbf{N} & \textbf{V} & \textbf{E} & \textbf{S} & \textbf{T} & \textbf{Observación}\\ \hline
+HU-01 & Sí & Sí & Sí & Sí & Sí & Sí & Necesita los precios del sistema contable (RE-01), que ya existen.\\ \hline
+HU-02 & Parcial & Sí & Sí & Sí & Sí & Sí & Se ejecuta dentro de la venta de HU-01; puede implementarse después, pero no sin ella.\\ \hline
+HU-03 & Parcial & Sí & Sí & Parcial & Sí & Sí & Depende de la venta (HU-01). La estimación depende de cómo se avise a la gerente, que falta acordar con el propietario.\\ \hline
+HU-04 & Sí & Sí & Sí & Sí & Sí & Sí & Usa ventas ya registradas; los datos de prueba se pueden cargar sin HU-01.\\ \hline
+HU-05 & Sí & Sí & Sí & Sí & Sí & Sí & Es la base de la búsqueda; otras historias dependen de ella, no al revés.\\ \hline
+\end{tabular}
+\end{table}
+
+Todas las historias son \emph{negociables}, porque describen la necesidad y no la pantalla ni la tecnología; \emph{valiosas}, porque cada una responde a un hallazgo de las entrevistas; y \emph{verificables}, porque cada escenario tiene un resultado observable. Ninguna se dividió más porque cada una cabe en una iteración corta.
+
+% ---------------------------------------------------------------------------
+\subsection{Caso de mal uso}
+
+Un caso de mal uso describe una forma en que un actor con malas intenciones puede usar el sistema para causar daño, y sirve para encontrar requisitos de protección que los casos de uso normales no muestran~\cite{sindre2005}. La Tabla~\ref{tab:mu01} presenta un caso de mal uso sobre CU-02, elegido porque el propietario maneja tres categorías de precio y la diferencia entre ellas es dinero del local (ADM-01).
+
+\begin{longtable}{|L{3.4cm}|L{11.4cm}|}
+\caption{Caso de mal uso MU-01.}\label{tab:mu01}\\
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endfirsthead
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endhead
+Identificador & MU-01: Vender con un precio de categoría no autorizado\\ \hline
+Caso de uso amenazado & CU-02 Registrar venta o proforma\\ \hline
+Mal actor & Un usuario con rol de vendedor que quiere favorecer a un conocido, o una persona que usa una sesión que otro vendedor dejó abierta en el mostrador.\\ \hline
+Precondición & Hay una sesión de vendedor abierta en la computadora del mostrador.\\ \hline
+Pasos del mal uso &
+\begin{enumerate}[leftmargin=*,nosep,before=\vspace{-0.8\baselineskip},after=\vspace{-\baselineskip}]
+	\item El mal actor registra una venta para un cliente final.
+	\item Cambia la categoría de precio del cliente a integrador o especial.
+	\item Confirma la venta con el precio más bajo.
+	\item La venta se factura y nadie revisa la diferencia.
+\end{enumerate}\\ \hline
+Daño & El local pierde la diferencia entre el precio final y el precio aplicado, y el reporte por cliente (CU-06) muestra datos falsos.\\ \hline
+Mitigación &
+\textbf{M1.} El cambio de categoría de un cliente solo lo hace un rol de administración, que CU-07 valida (regla de CU-02).\par
+\textbf{M2.} La sesión se cierra después de un tiempo sin uso, para que nadie use la sesión de otro (CU-07).\par
+\textbf{M3.} El sistema guarda quién cambió la categoría de un cliente y cuándo, y la gerente lo ve en sus reportes.\\ \hline
+Requisitos derivados & RNF-SEG-01: solo administración cambia la categoría de precio de un cliente. RNF-SEG-02: la sesión se cierra tras un tiempo sin uso, que se fijará con el propietario. RNF-SEG-03: el sistema registra los cambios de categoría con usuario y fecha. Los tres son propuestas del grupo y se validarán con el propietario.\\ \hline
+\end{longtable}
+
+El escenario siguiente comprueba la mitigación M1 con el mismo formato BDD:
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+	\item[Escenario MU-01: cambio de categoría sin permiso.] \gk{Dado} que un usuario con rol de vendedor registra la venta de un cliente final, \gk{Cuando} intenta cambiar la categoría del cliente a integrador, \gk{Entonces} el sistema rechaza el cambio \gk{Y} la venta mantiene el precio de cliente final.
+\end{description}
