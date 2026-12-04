@@ -1,0 +1,27 @@
+% Archivo: secciones/04-actores-intenciones-istar.tex
+% Responsable: Gilces Carranza José Ignacio
+\subsection{Actores e intenciones en i* 2.0}\label{subsec:actores-istar}
+
+A partir de los roles identificados en el establecimiento (\texttt{SH-01} a \texttt{SH-05}) y del sistema técnico propuesto, la Tabla~\ref{tab:actores-istar} sintetiza las intenciones (metas, cualidades, tareas, recursos y vulnerabilidades) para el modelado en \emph{i* 2.0}.
+
+\begin{table}[H]
+	\centering
+	\caption{Actores e intenciones del sistema PVIA para el modelado i* 2.0.}
+	\label{tab:actores-istar}
+	\small
+	\begin{tabularx}{\textwidth}{@{}p{2.5cm}p{2.6cm}p{2.7cm}p{2.3cm}X@{}}
+		\toprule
+		\textbf{Actor} & \textbf{Metas y Cualidades} & \textbf{Tareas} & \textbf{Recursos} & \textbf{Vulnerabilidades} \\
+		\midrule
+		\textbf{Vendedor nuevo (\texttt{SH-04})} & \textbf{M1:} Responder consultas técnicas con acierto.\newline \textbf{C1:} Rapidez en mostrador. & Buscar por código, nombre técnico o sinónimo; revisar atributos y complementos; registrar proforma o pedido 24--48 h. & Catálogo técnico y de sinónimos; proforma; información de stock. & Sin apoyo de búsqueda o complementos, depende de catálogos impresos y tarda de 5 a 10 minutos. \\
+		\midrule
+		\textbf{Cajera-vendedora (\texttt{SH-01})} & \textbf{M2:} Atender y cerrar ventas con precisión.\newline \textbf{C2:} Continuidad en caja y mostrador. & Consultar productos específicos; aplicar listas de precio; registrar venta/proforma y coordinar con \texttt{EXT-02}. & Lista de precios (final, integrador, especial); comprobante/proforma. & Interrupciones en hora pico (11:00--15:00) o sustitutos automáticos no deseados (\texttt{RE-02}). \\
+		\midrule
+		\textbf{Digitador de inventario (\texttt{SH-05})} & \textbf{M3:} Mantener inventario y datos técnicos actualizados.\newline \textbf{C3:} Coherencia entre sistema y percha. & Registrar ingresos de mercadería; actualizar atributos, sinónimos y existencias; cuadrar stock físico. & Registros de ingreso y stock; fichas técnicas de productos. & Desfases entre inventario lógico y físico si no se registran movimientos o pedidos de 24--48 h. \\
+		\midrule
+		\textbf{Gerente / Admin. (\texttt{SH-02})} & \textbf{M4:} Controlar rotación, pedidos y reposición.\newline \textbf{C4:} Trazabilidad operativa. & Revisar reportes de rotación y ventas por cliente; coordinar pedidos y reposición. & Reportes mensuales de rotación y ventas; solicitudes de reposición. & Falta de datos consolidados sobre productos solicitados sin stock o de baja rotación. \\
+		\midrule
+		\textbf{Sistema PVIA} & \textbf{M5:} Facilitar búsqueda y sugerencias asistidas.\newline \textbf{C5:} Disponibilidad y cumplimiento LOPDP. & Resolver búsquedas con sinónimos; sugerir complementos sin sustituir (\texttt{RE-02}); controlar permisos por rol. & Base de datos de catálogo, sinónimos, existencias y reglas de apoyo. & Depende de la calidad de los datos cargados y de la confirmación humana en mostrador. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}

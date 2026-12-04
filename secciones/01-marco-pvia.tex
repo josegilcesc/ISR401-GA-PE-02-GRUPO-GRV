@@ -1,0 +1,21 @@
+% Archivo: secciones/01-marco-pvia.tex
+% Responsable: Gilces Carranza José Ignacio
+\section{Contexto y delimitación del sistema PVIA}\label{sec:marco-pvia}
+
+La \textbf{Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA)} se orienta a un establecimiento comercializador de suministros eléctricos, bombas de agua y equipos de automatización en Quevedo, provincia de Los Ríos. Su propósito es respaldar al personal de mostrador en la búsqueda de productos y en la asesoría técnica, manteniendo siempre la decisión final en el vendedor.
+
+\subsection{Situación del negocio y problemas detectados}
+En la operación en mostrador, la asesoría técnica constituye el principal factor diferenciador frente a la competencia, pero se concentra en el conocimiento tácito del personal con experiencia:
+\begin{itemize}
+	\item \textbf{Tiempos de consulta en personal nuevo:} un vendedor nuevo tarda entre 5 y 10 minutos consultando catálogos de marcas ante una solicitud técnica (\texttt{ACTA-ELI-CAJ-02}).
+	\item \textbf{Ambivalencia del lenguaje local:} los clientes solicitan materiales con términos coloquiales como \emph{automático} (que puede referirse a presostato, contactor o relé), \emph{vela} o \emph{bomba bala}, mientras la búsqueda actual opera por código (\texttt{ACTA-ELI-CAJ-01}).
+	\item \textbf{Complementos omitidos:} la ausencia de apoyo estructurado en la cotización o venta favorece que los clientes regresen por complementos omitidos (\texttt{ACTA-ELI-CAJ-02}).
+\end{itemize}
+
+\subsection{Alcance, restricciones y estado en stand by}
+\begin{itemize}
+	\item \textbf{Dentro del alcance (\texttt{AL-1} a \texttt{AL-8}):} catálogo con atributos técnicos y sinónimos locales; búsqueda por código, nombre técnico o sinónimo local (mostrando opciones ante términos ambiguos); registro de ventas y proformas con categorías de precio (cliente final, integrador y especial); sugerencia de complementos habituales aceptada o descartada por el vendedor; consulta informativa de equivalentes y opción de pedido en 24 a 48 horas ante falta de stock; control de existencias e ingresos; reportes de ventas por cliente y rotación mensual; y permisos por rol.
+	\item \textbf{Fuera del alcance (\texttt{FA-1} a \texttt{FA-5}):} contabilidad general, declaraciones tributarias y nómina; sustitución automática sin confirmación del vendedor; promoción/publicidad en redes sociales; gestión de cobros a crédito y cupos corporativos; y servicios técnicos de campo.
+	\item \textbf{Restricción \texttt{RE-02} y zona gris:} ninguna sugerencia sustituye de forma automática la decisión del vendedor (\texttt{RE-02}), y la preferencia ante faltantes es conseguir el producto exacto en 24 a 48 horas. La emisión directa de comprobantes electrónicos ante el SRI (\texttt{EXT-03}) y la convivencia con el sistema contable actual (\texttt{EXT-02}) permanecen en \emph{stand by} hasta la validación con prototipo junto al propietario.
+	\item \textbf{Privacidad (\texttt{RE-03} / LOPDP):} no se publican datos personales identificables ni grabaciones en el repositorio público; los respaldos se custodian bajo el protocolo definido en el documento base.
+\end{itemize}
