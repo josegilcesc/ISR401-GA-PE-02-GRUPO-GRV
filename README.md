@@ -21,11 +21,19 @@ Grupo GRV:
 │   ├── 01-marco-pvia.tex                  contexto y delimitación del sistema (Gilces)
 │   ├── evidencias.tex                     planificación de la elicitación e instrumentos (Robinson)
 │   ├── 04-actores-intenciones-istar.tex   actores e intenciones para i* 2.0 (Gilces)
-│   └── istar-pvia-base.drawio             fuente editable del modelo i* en draw.io (Gilces)
-└── figuras/            logos de la carátula
+│   ├── istar-pvia-base.drawio             fuente editable del modelo i* en draw.io (Gilces)
+│   └── casos_uso.tex                      diagrama de casos de uso y especificación de CU-02, CU-06 y CU-08 (Vélez)
+├── modelos/
+│   └── casos-de-uso-pvia-pe02.mdj         fuente editable del diagrama de casos de uso en StarUML (Vélez)
+└── figuras/
+    ├── casos-de-uso-pvia-pe02.png         diagrama de casos de uso exportado desde StarUML
+    ├── logo-uteq.png
+    └── logo-fcc.png
 ```
 
 `main.tex` incluye las secciones del informe con `\InputIfFileExists`. Mientras una sección no está en el repositorio, el PDF muestra «Sección en elaboración» y la compilación no falla.
+
+El modelo `modelos/casos-de-uso-pvia-pe02.mdj` se abre con StarUML. Parte del diagrama del taller FORM-TL-03 y agrega CU-08 y el actor general «Vendedor de mostrador».
 
 ## Cómo compilar
 

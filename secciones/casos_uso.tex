@@ -1,0 +1,142 @@
+% GA-PE-02 - Modelo de casos de uso del sistema PVIA
+% Responsable: Vélez Vinces Jostin Gustavo
+% Diagrama UML de ocho casos de uso y especificación de CU-02, CU-06 y CU-08
+
+\subsection{Diagrama de casos de uso}
+
+La Figura~\ref{fig:cu-pe02} presenta el diagrama de casos de uso de la PVIA en notación UML~2.5.1~\cite{omg2017}. Parte del modelo que el grupo elaboró en StarUML para el taller FORM-TL-03 y lo amplía con un caso de uso y un actor nuevos. Su fuente editable es el archivo \texttt{casos-de-uso-pvia-pe02.mdj} de la carpeta \texttt{modelos}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{casos-de-uso-pvia-pe02.png}
+\caption{Diagrama de casos de uso del sistema PVIA.}
+\label{fig:cu-pe02}
+\end{figure}
+
+El rectángulo marca el límite del sistema: dentro quedan las capacidades del alcance AL-1 a AL-8, y fuera quedan las personas y los sistemas que intercambian información con la PVIA. Los elementos del diagrama son los siguientes:
+
+\begin{itemize}
+	\item \textbf{Ocho casos de uso.} CU-01 Buscar producto; CU-02 Registrar venta o proforma; CU-03 Sugerir complementos y equivalencias; CU-04 Consultar pedido en 24 a 48 horas por artículo agotado; CU-05 Registrar ingreso y cuadre de inventario físico; CU-06 Generar reportes de ventas y rotación mensual; CU-07 Validar sesión y permisos por rol; y CU-08 Mantener catálogo, atributos técnicos y sinónimos, que se agrega en esta práctica porque el alcance AL-1 exige un catálogo con atributos y sinónimos locales y ningún caso de uso lo alimentaba.
+	\item \textbf{Actores humanos.} El \emph{Vendedor de mostrador} es un actor general que inicia CU-01 y CU-02. La cajera-vendedora con experiencia (SH-01) y el vendedor nuevo (SH-04) se relacionan con él por \textbf{generalización}: los dos heredan sus casos de uso. El digitador de inventario (SH-05) inicia CU-05 y CU-08, y la gerente o administradora (SH-02) inicia CU-06.
+	\item \textbf{Actores externos.} El servicio de inferencia de IA (EXT-01) participa solo en CU-03. El sistema contable y de facturación actual (EXT-02) participa en CU-02 y en CU-05, porque la PVIA debe convivir con él (RE-01).
+	\item \textbf{Inclusión (\guillemotleft include\guillemotright).} CU-01, CU-02, CU-05, CU-06 y CU-08 incluyen CU-07: ninguno se ejecuta sin una sesión válida y un rol con permiso (AL-8).
+	\item \textbf{Extensión (\guillemotleft extend\guillemotright).} CU-03 y CU-04 extienden CU-02. CU-03 ocurre solo cuando el producto registrado tiene complementos o equivalentes en el catálogo, y CU-04 solo cuando el producto está agotado.
+\end{itemize}
+
+\subsection{Especificación de casos de uso}
+
+Se especifican tres casos de uso con la plantilla de Cockburn~\cite{cockburn2001}, adaptada a los identificadores de la E1 de la PVIA: CU-02, que es el proceso central del mostrador; CU-06, que atiende a la administración; y CU-08, que mantiene el conocimiento técnico del que dependen las búsquedas y las sugerencias. Las reglas marcadas como \emph{propuesta del grupo} no salen de las entrevistas y se validarán con el propietario.
+
+% ---------------------------------------------------------------------------
+\clearpage
+\subsubsection*{CU-02: Registrar venta o proforma}
+
+\begin{longtable}{|L{3.4cm}|L{11.4cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endfirsthead
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endhead
+Identificador & CU-02\\ \hline
+Actor principal & Vendedor de mostrador (cajera-vendedora SH-01 o vendedor nuevo SH-04)\\ \hline
+Actores secundarios & Sistema contable y de facturación actual (EXT-02)\\ \hline
+Objetivo & Registrar los productos que el cliente lleva o cotiza, con el precio de su categoría, para facturar la venta o entregar una proforma.\\ \hline
+Fuente & AL-3, RE-01; ACTA-ELI-ADM-01 (tres categorías de precio, clientes con varias razones sociales)\\ \hline
+Precondiciones & El vendedor inició sesión con un rol que permite vender (CU-07). Los precios y los datos de clientes están disponibles desde EXT-02.\\ \hline
+Disparador & Un cliente pide comprar o cotizar uno o más productos en el mostrador.\\ \hline
+Flujo básico &
+\begin{enumerate}[leftmargin=*,nosep,before=\vspace{-0.8\baselineskip},after=\vspace{-\baselineskip}]
+	\item El vendedor indica si registra una venta o una proforma.
+	\item El vendedor identifica al cliente; el sistema muestra sus datos y su categoría de precio: cliente final, integrador o especial.
+	\item El vendedor agrega un producto, buscándolo por código, nombre técnico o sinónimo (CU-01), e indica la cantidad.
+	\item El sistema muestra el precio de la categoría del cliente y las existencias del producto.
+	\item Se repiten los pasos 3 y 4 por cada producto.
+	\item El sistema muestra el detalle y el total; el vendedor confirma.
+	\item El sistema guarda la venta y la entrega a EXT-02 para su facturación.
+\end{enumerate}\\ \hline
+Flujos alternativos &
+\textbf{A1. Proforma.} En el paso 7, si es una proforma, el sistema la guarda sin entregarla a EXT-02 y sin descontar existencias (propuesta del grupo).\par
+\textbf{A2. Cliente con varias razones sociales.} En el paso 2, el sistema lista las razones sociales registradas y el vendedor elige la que el cliente indica antes de continuar.\par
+\textbf{A3. Cliente sin registro.} En el paso 2, el vendedor registra la venta como cliente final con los datos que exige la factura.\\ \hline
+Puntos de extensión &
+\textbf{Complementos (CU-03):} en el paso 4, si el producto tiene complementos o equivalentes registrados.\par
+\textbf{Producto agotado (CU-04):} en el paso 4, si el producto tiene cero existencias.\\ \hline
+Excepciones &
+\textbf{E1.} Si EXT-02 no responde en el paso 7, el sistema conserva la venta como pendiente de envío y avisa al vendedor; no la descarta.\par
+\textbf{E2.} Si la cantidad pedida supera las existencias en el paso 4, el sistema lo indica y no permite confirmar esa cantidad en una venta.\\ \hline
+Postcondiciones & La venta queda registrada y entregada a EXT-02, y las existencias se reducen; o la proforma queda guardada.\\ \hline
+Reglas de negocio & La categoría de precio que se aplica es la que el cliente tiene registrada; cambiarla requiere el permiso de administración (propuesta del grupo). El sistema no reemplaza un producto de la venta sin la confirmación del vendedor (RE-02, FA-2).\\ \hline
+\end{longtable}
+
+% ---------------------------------------------------------------------------
+\clearpage
+\subsubsection*{CU-06: Generar reportes de ventas y rotación mensual}
+
+\begin{longtable}{|L{3.4cm}|L{11.4cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endfirsthead
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endhead
+Identificador & CU-06\\ \hline
+Actor principal & Gerente o administradora (SH-02)\\ \hline
+Partes interesadas & Propietario (SH-03), que en el diagrama de contexto de la E1 recibe los reportes por cliente.\\ \hline
+Objetivo & Conocer qué compra cada cliente y qué productos rotan cada mes, para coordinar los pedidos y la reposición de mercadería.\\ \hline
+Fuente & AL-7, SH-02; ACTA-ELI-ADM-01\\ \hline
+Precondiciones & La gerente inició sesión con el rol de administración (CU-07). Existen ventas registradas por CU-02.\\ \hline
+Disparador & La gerente necesita revisar las ventas o planificar un pedido a los proveedores.\\ \hline
+Flujo básico &
+\begin{enumerate}[leftmargin=*,nosep,before=\vspace{-0.8\baselineskip},after=\vspace{-\baselineskip}]
+	\item La gerente elige el tipo de reporte: ventas por cliente o rotación de productos.
+	\item La gerente elige el mes que quiere revisar.
+	\item El sistema calcula el reporte con las ventas confirmadas de ese mes; no incluye proformas.
+	\item El sistema muestra el reporte: por cliente, el total comprado y sus productos; por producto, las unidades vendidas en el mes y sus existencias actuales.
+	\item La gerente revisa el reporte.
+\end{enumerate}\\ \hline
+Flujos alternativos &
+\textbf{A1. Filtrar.} En el paso 2, la gerente limita el reporte a un cliente o a un producto.\par
+\textbf{A2. Exportar.} En el paso 5, la gerente pide el reporte en un archivo para entregarlo al propietario.\\ \hline
+Excepciones &
+\textbf{E1.} Si no hay ventas en el mes elegido, el sistema informa que no hay datos y no muestra un reporte vacío como si fuera válido.\par
+\textbf{E2.} Si un usuario sin rol de administración intenta abrir el reporte, CU-07 le niega el acceso.\\ \hline
+Postcondiciones & El reporte se muestra o se exporta; los datos de ventas no cambian.\\ \hline
+Reglas de negocio & El reporte por cliente contiene datos personales y solo lo ven los roles de administración (RE-03, LOPDP).\\ \hline
+\end{longtable}
+
+% ---------------------------------------------------------------------------
+\clearpage
+\subsubsection*{CU-08: Mantener catálogo, atributos técnicos y sinónimos}
+
+\begin{longtable}{|L{3.4cm}|L{11.4cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endfirsthead
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Contenido}\\ \hline
+\endhead
+Identificador & CU-08\\ \hline
+Actor principal & Digitador de inventario (SH-05)\\ \hline
+Objetivo & Registrar en el catálogo los atributos técnicos y los nombres locales de cada producto, para que cualquier vendedor lo encuentre y para que las sugerencias usen datos correctos.\\ \hline
+Fuente & AL-1, AL-2, SH-05; ACTA-ELI-CAJ-01 (nombres locales \emph{automático}, \emph{vela} y \emph{bomba bala})\\ \hline
+Precondiciones & El digitador inició sesión con el rol de digitador de inventario (CU-07).\\ \hline
+Disparador & Llega un producto nuevo o el personal detecta un nombre local que el catálogo no reconoce.\\ \hline
+Flujo básico &
+\begin{enumerate}[leftmargin=*,nosep,before=\vspace{-0.8\baselineskip},after=\vspace{-\baselineskip}]
+	\item El digitador busca el producto por su código.
+	\item Si el producto no existe, registra su código, nombre técnico, marca y sección de percha.
+	\item El digitador registra o corrige los atributos técnicos, por ejemplo potencia en HP, tensión, corriente y dimensiones.
+	\item El digitador agrega los nombres locales del producto, por ejemplo \emph{vela} para el seccionador.
+	\item El sistema verifica los datos y guarda los cambios.
+	\item Desde ese momento CU-01 encuentra el producto por cualquiera de sus nombres.
+\end{enumerate}\\ \hline
+Flujos alternativos &
+\textbf{A1. Nombre local compartido.} En el paso 4, si el nombre ya pertenece a otros productos, como \emph{automático} para el presostato, el contactor y el relé, el sistema lo informa y permite asociarlo también a este producto; la búsqueda mostrará todas las opciones (AL-2).\par
+\textbf{A2. Complementos habituales.} Después del paso 4, el digitador puede indicar qué productos se venden habitualmente con este, por ejemplo los filtros con una bomba; CU-03 usa esa relación (AL-4).\\ \hline
+Excepciones &
+\textbf{E1.} Si el código ya existe al registrar un producto nuevo, el sistema rechaza el duplicado y muestra el producto existente.\par
+\textbf{E2.} Si falta un dato obligatorio (código, nombre técnico o sección de percha), el sistema no guarda y señala el campo.\\ \hline
+Postcondiciones & El producto queda en el catálogo con sus atributos y nombres locales, disponible para CU-01, CU-02 y CU-03.\\ \hline
+Reglas de negocio & Solo el digitador y la administración modifican el catálogo (AL-8). Los precios no se editan aquí: vienen del sistema contable actual (EXT-02, RE-01).\\ \hline
+\end{longtable}
