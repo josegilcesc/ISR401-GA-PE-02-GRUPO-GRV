@@ -1,0 +1,170 @@
+% ------------------------------------------------------------------
+% Paso 1: planificación de la elicitación (instrumentos)
+% Robinson Espinoza Jeanpierre
+% ------------------------------------------------------------------
+
+\subsection{Planificación de la elicitación}
+
+Esta sección reúne el Paso 1 de la práctica: la planificación de la elicitación del sistema PVIA. Antes de preguntar conviene dejar claro qué se quiere averiguar, a quién se le va a preguntar y con qué instrumento, porque de eso depende que las respuestas sirvan para derivar requisitos y no queden como anécdotas sueltas. La planificación parte del contexto levantado en la Entrega 1 del PFC, donde ya se identificaron los roles del mostrador, la restricción RE-02 (ningún producto sustituto se despacha sin confirmación del vendedor) y la zona gris del SRI.
+
+Para el trabajo de campo se eligen dos técnicas: la entrevista semiestructurada y el cuestionario digital. La observación directa y el brainstorming se mantienen como apoyo, pero no se cuentan como las dos técnicas principales: la primera se usa en el Paso 2 para contrastar lo declarado con lo que pasa en el mostrador, y el segundo es una actividad interna del equipo para ordenar y depurar lo ya recogido, no una fuente de información de una parte interesada.
+
+\subsection{Técnicas seleccionadas y justificación}
+
+La elección no es arbitraria. El programa de IREB distingue entre requisitos conscientes, que la persona expresa cuando se le pregunta, e inconscientes o tácitos, que forman parte de su rutina y solo se notan al observarla \cite{ireb2022}. En el mostrador de un suministro eléctrico conviven los dos: el vendedor puede explicar cómo atiende, pero no siempre verbaliza por qué un breaker de cierta marca reemplaza a otro o cómo reconoce que un cliente está pidiendo un contactor con otro nombre. Por eso se combina una técnica de preguntas en profundidad con una técnica de cuantificación breve.
+
+\subsubsection{Entrevista semiestructurada}
+
+Se elige la entrevista semiestructurada porque permite cubrir un guion fijo y, al mismo tiempo, repreguntar cuando aparece un detalle que el entrevistado da por obvio. Es la técnica más útil con el personal del local: la cajera con experiencia, el vendedor nuevo, la gerente y el propietario conocen el flujo de venta, las reglas de inventario y las excepciones que no están escritas en ningún manual. Además, el propietario tiene reservas frente a la recomendación automática, y esas reservas solo se entienden conversando, no con una lista cerrada de alternativas.
+
+La entrevista se agenda fuera de la hora pico (11:00 a 15:00) y dura entre 30 y 45 minutos, para no interrumpir la atención. Su límite es que trabaja con pocas personas y depende de lo que cada una recuerde o quiera contar; por eso lo declarado se contrasta después con el cuestionario y con la observación.
+
+\subsubsection{Cuestionario digital}
+
+Se elige el cuestionario porque hay informantes que no pueden dedicar media hora a una entrevista: el cliente que pasa por el mostrador y el vendedor que atiende solo. Un formulario corto, de seis a ocho minutos, permite llegar a varias personas con las mismas preguntas y comparar respuestas. También sirve para cuantificar lo que la entrevista solo describe: cuántas consultas técnicas se atienden al día, cuánto se tarda en resolver una duda, cuántos clientes vuelven por un complemento olvidado y cuántas facturas se anulan por datos equivocados.
+
+El anonimato del formulario reduce la presión por responder lo que el jefe espera escuchar. Su desventaja es que no hay repreguntas: si una pregunta se interpreta mal, no hay forma de corregirlo en el momento. Por eso los reactivos se redactan con opciones concretas y se prueban antes con una persona del equipo.
+
+\begin{longtable}{L{3.4cm}L{5.95cm}L{5.95cm}}
+\rowcolor{cabecera}
+\textbf{Criterio} & \textbf{Entrevista} & \textbf{Cuestionario} \\
+\hline
+\endhead
+Tipo de conocimiento & Consciente y tácito; reglas y excepciones del oficio. & Consciente y cuantificable; frecuencias y opiniones. \\
+\hline
+Cantidad de informantes & Pocos, en profundidad. & Varios, con respuesta breve. \\
+\hline
+Disponibilidad requerida & 30 a 45 minutos concertados. & 6 a 8 minutos en mostrador. \\
+\hline
+Sesgo que controla & Permite aclarar y pedir ejemplos. & Anonimato y misma escala para todos. \\
+\hline
+Instrumento & Guía ENT-PE2-01. & Formulario CUE-PE2-01. \\
+\hline
+Aporte al análisis & Reglas de decisión, excepciones y vocabulario local. & Líneas base y comparación entre perfiles. \\
+\hline
+\end{longtable}
+
+\subsection{Guía de entrevista}
+
+La guía ENT-PE2-01 se organiza en cinco bloques: contexto, necesidades, restricciones, expectativas y prioridades. Las preguntas son abiertas y no mencionan soluciones tecnológicas, para no condicionar la respuesta. Está dirigida al personal de mostrador (SH-01 y SH-04) y al propietario o gerente (SH-03 y SH-02), siempre después de leer y firmar el consentimiento informado del Anexo D.
+
+Antes de empezar se registran los datos de la sesión: código del acta, rol del entrevistado (sin nombre), tiempo en el puesto, fecha y hora, entrevistador y si autoriza la grabación de audio. Durante la conversación se usan repreguntas de sondeo cuando la respuesta queda general: \emph{¿me puede mostrar cómo lo hace?}, \emph{¿de cuántos segundos o minutos hablamos?}, \emph{¿qué pasó la última vez?}, \emph{¿con qué frecuencia ocurre en una semana normal?}.
+
+\begin{longtable}{C{0.9cm}L{10.4cm}L{3.9cm}}
+\rowcolor{cabecera}
+\textbf{N.º} & \textbf{Pregunta} & \textbf{Qué se busca} \\
+\hline
+\endhead
+\multicolumn{3}{l}{\textit{Contexto}} \\
+\hline
+1 & ¿Cómo es un turno normal en el mostrador, desde que abre hasta que cierra, y qué tareas hace usted mismo? & Rutina, carga de trabajo y responsabilidades. \\
+\hline
+2 & Descríbame qué pasa desde que un cliente llega hasta que se va con su compra y su comprobante. ¿En qué pasos se forman las demoras? & Flujo real de venta y tiempos muertos. \\
+\hline
+3 & ¿Cómo busca un producto en el sistema y cómo lo ubica en la percha? ¿Qué hace cuando el sistema indica stock pero el producto no está? & Uso del catálogo y desfase de inventario. \\
+\hline
+\multicolumn{3}{l}{\textit{Necesidades}} \\
+\hline
+4 & Cuando el cliente no sabe el nombre técnico del material, ¿qué datos le pregunta para identificar lo que necesita? & Variables de entrada para la recomendación (por ejemplo, en bombas: succión, tipo de pozo, altura, consumo). \\
+\hline
+5 & ¿Qué información necesita ver para confiar en una sugerencia de producto o de complemento? & Datos que explican una sugerencia y generan confianza. \\
+\hline
+\multicolumn{3}{l}{\textit{Restricciones}} \\
+\hline
+6 & Cuando un producto está agotado, ¿qué hace: ofrece un equivalente, lo manda a pedir o el cliente se va? ¿Qué reglas aplica para no vender algo incompatible? & Aplicación de RE-02 y criterios de compatibilidad. \\
+\hline
+7 & ¿Qué pasa cuando se cae el internet o falla la facturación electrónica? ¿Cómo sigue cobrando? & Contingencias y dependencia del sistema contable. \\
+\hline
+\multicolumn{3}{l}{\textit{Expectativas}} \\
+\hline
+8 & Si el sistema le sugiriera complementos o sustitutos, ¿en qué momento le serviría verlos y qué información debería acompañar cada sugerencia? & Momento de la sugerencia y contenido mínimo. \\
+\hline
+9 & ¿Qué reportes o consultas necesita usted o el dueño para el cierre del día y para controlar el inventario? & Salidas esperadas y control de stock. \\
+\hline
+\multicolumn{3}{l}{\textit{Prioridades}} \\
+\hline
+10 & De todo lo que hemos hablado, ¿qué debería resolver primero el sistema y qué podría esperar? & Orden de importancia para el usuario. \\
+\hline
+11 & ¿Qué función no podría faltar desde el primer día y qué función le daría igual que llegue después? & Requisitos obligatorios frente a deseables. \\
+\hline
+12 & Si tuviera que elegir entre velocidad de búsqueda y asesoría técnica asistida, ¿cuál afecta más su trabajo hoy y por qué? & Tensión entre dos objetivos y criterio de priorización. \\
+\hline
+\end{longtable}
+
+\subsection{Cuestionario digital}
+
+El cuestionario CUE-PE2-01 se implementa en Google Forms y tiene dieciséis reactivos: seis con escala Likert de 1 a 5, seis de opción múltiple y cuatro abiertos. Se divide en dos bloques porque los perfiles no responden lo mismo. El bloque A va dirigido al personal de mostrador (SH-01 y SH-04) y el bloque B a clientes (SH-06 y SH-07). La escala Likert se interpreta así: 1 es totalmente en desacuerdo y 5 es totalmente de acuerdo.
+
+El formulario no pide nombre, cédula, teléfono ni correo. Los resultados se tabulan por código de participante y se guardan en el Anexo B. La meta mínima es obtener tres respuestas completas, tal como exige la práctica.
+
+\begin{longtable}{C{0.9cm}L{8.2cm}L{2.1cm}L{3.7cm}}
+\rowcolor{cabecera}
+\textbf{N.º} & \textbf{Reactivo} & \textbf{Tipo} & \textbf{Escala u opciones} \\
+\hline
+\endhead
+\multicolumn{4}{l}{\textit{Bloque A: personal de mostrador}} \\
+\hline
+A1 & ¿Cuánto tiempo lleva trabajando en venta de materiales eléctricos? & Opción múltiple & Menos de 1 año; 1 a 2 años; más de 2 años. \\
+\hline
+A2 & En un día normal, ¿cuántos clientes le piden consejo técnico antes de comprar? & Opción múltiple & 0 a 5; 6 a 10; 11 a 20; más de 20. \\
+\hline
+A3 & Me resulta fácil responder las consultas técnicas de los clientes. & Likert 1--5 & 1 = totalmente en desacuerdo; 5 = totalmente de acuerdo. \\
+\hline
+A4 & El sistema actual me permite encontrar un producto con rapidez. & Likert 1--5 & Igual que A3. \\
+\hline
+A5 & Cuando el sistema indica stock y el producto no está en percha, la venta se retrasa. & Likert 1--5 & Igual que A3. \\
+\hline
+A6 & Ofrecer un complemento que el cliente olvidó forma parte normal de mi trabajo. & Likert 1--5 & Igual que A3. \\
+\hline
+A7 & Cuando un producto está agotado, ¿qué hace con más frecuencia? & Opción múltiple & Ofrezco un equivalente; ofrezco pedirlo en 24 a 48 horas; el cliente se va sin comprar. \\
+\hline
+A8 & Escriba tres nombres con los que los clientes piden un material y su nombre técnico. & Abierta & Tres pares nombre local / nombre técnico. \\
+\hline
+A9 & ¿Qué dato o aviso le haría desconfiar de una sugerencia del sistema? & Abierta & Respuesta libre. \\
+\hline
+\multicolumn{4}{l}{\textit{Bloque B: clientes}} \\
+\hline
+B1 & Usted compra como: & Opción múltiple & Técnico o electricista; para su hogar; para una empresa o hacienda. \\
+\hline
+B2 & La atención en el mostrador es rápida. & Likert 1--5 & 1 = totalmente en desacuerdo; 5 = totalmente de acuerdo. \\
+\hline
+B3 & El vendedor me ayuda a elegir el material correcto. & Likert 1--5 & Igual que B2. \\
+\hline
+B4 & Si el producto que busca está agotado, ¿qué prefiere? & Opción múltiple & Que le ofrezcan uno equivalente; esperar 24 a 48 horas por el exacto; comprar en otro lugar. \\
+\hline
+B5 & ¿Qué nombre usó hoy para pedir el material que buscaba? & Abierta & Respuesta libre. \\
+\hline
+B6 & ¿Qué mejoraría de la atención o de la búsqueda del producto? & Abierta & Respuesta libre. \\
+\hline
+B7 & En los últimos tres meses, ¿tuvo que regresar porque le faltó algún complemento? & Opción múltiple & Nunca; una vez; dos veces o más. \\
+\hline
+\end{longtable}
+
+\subsection{Criterios de selección de participantes}
+
+La selección es intencional, no probabilística. No se busca representar estadísticamente a todos los suministros eléctricos de Quevedo, sino cubrir los perfiles que intervienen en el flujo de venta y en la decisión de compra. Se priorizan los roles que la Entrega 1 identificó con mayor influencia sobre los requisitos: la cajera con experiencia, el vendedor nuevo, la gerente, el propietario y el digitador de inventario, además de los clientes que compran con frecuencia.
+
+\begin{longtable}{L{3.9cm}L{11.7cm}}
+\rowcolor{cabecera}
+\textbf{Criterio} & \textbf{Regla aplicada} \\
+\hline
+\endhead
+Perfil del participante & Personal que atiende mostrador, maneja inventario o toma decisiones en un suministro eléctrico; clientes mayores de edad que hayan comprado en el local al menos una vez en los últimos tres meses. \\
+\hline
+Experiencia mínima & Para el personal, al menos seis meses en el puesto o en una función equivalente, de modo que pueda describir la rutina y sus excepciones. \\
+\hline
+Cobertura de roles & Al menos una persona por perfil crítico: vendedor con experiencia, vendedor nuevo y propietario o gerente. \\
+\hline
+Tamaño de la muestra & Mínimo una entrevista y tres cuestionarios completos, según lo que pide la práctica. \\
+\hline
+Exclusión & Personas que no firmen el consentimiento, que trabajen en un comercio que no sea de materiales eléctricos o que no puedan describir el proceso por falta de experiencia. \\
+\hline
+Disponibilidad & Entrevistas fuera de la hora pico (11:00 a 15:00); cuestionarios al terminar la compra, para no interrumpir la atención. \\
+\hline
+Registro & Cada participante se identifica con un código (ENT-PE2-XX o CUE-PE2-XX); no se guardan nombres, cédulas, teléfonos ni correos. \\
+\hline
+\end{longtable}
+
+El tratamiento de los datos sigue la Ley Orgánica de Protección de Datos Personales. Los consentimientos firmados y los audios se custodian fuera del repositorio público; en el repositorio solo se publican las transcripciones anonimizadas y, si hace falta verificar un archivo, su hash SHA-256. Ningún anexo de esta práctica incluye datos que permitan identificar a un participante.
+
+Con los instrumentos cerrados, el Paso 2 consiste en aplicarlos y registrar la evidencia: el acta de cada entrevista, la tabulación del cuestionario y la memoria de la sesión de brainstorming. Esa evidencia se incorpora más adelante en esta misma sección y en los anexos A, B y C.
