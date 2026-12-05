@@ -1,0 +1,65 @@
+% Archivo: secciones/04-modelos-sd-sr-istar.tex
+% Responsable: Gilces Carranza José Ignacio
+\subsection{Modelos SD y SR en \emph{i*} 2.0}\label{subsec:modelos-sd-sr-istar}
+
+Con base en los actores e intenciones identificados para la plataforma \textbf{PVIA} (Sección~\ref{subsec:actores-istar}), los modelos de Dependencia Estratégica (\emph{Strategic Dependency}, SD) y de Razón Estratégica (\emph{Strategic Rationale}, SR) bajo la especificación \emph{i*} 2.0~\cite{istar20_2016,yu2011} formalizan tanto las dependencias externas entre actores como el razonamiento interno de cada rol respecto al cumplimiento de metas y cualidades.
+
+\subsubsection{Modelo de Dependencia Estratégica (SD)}
+
+El modelo SD representa la red de dependencias intencionales entre los actores humanos del establecimiento (\texttt{SH-01}, \texttt{SH-02}, \texttt{SH-04}, \texttt{SH-05}), los sistemas externos (\texttt{EXT-01}, \texttt{EXT-02}) y el \textbf{Sistema PVIA}, donde un actor dependiente (\emph{depender}) confía en otro actor (\emph{dependee}) para alcanzar un elemento intencional (\emph{dependum}). En concordancia con el alcance vigente, la emisión directa de comprobantes ante el SRI (\texttt{EXT-03}) permanece en zona gris (\emph{stand by}) y no se modela como dependencia cerrada.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de dependencias estratégicas (Modelo SD en \emph{i*} 2.0) para PVIA.}
+\label{tab:modelo-sd-istar}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.3cm}p{1.8cm}p{3.4cm}X@{}}
+\toprule
+\textbf{Dependiente (\emph{Depender})} & \textbf{Dependido (\emph{Dependee})} & \textbf{Tipo} & \textbf{Dependum} & \textbf{Justificación operativa} \\
+\midrule
+Vendedor nuevo (\texttt{SH-04}) & Sistema PVIA & Meta & Responder consultas técnicas con acierto (\texttt{M1}) & Reduce el tiempo de búsqueda frente a catálogos impresos (5--10 min) mediante sinónimos y atributos. \\
+Vendedor nuevo (\texttt{SH-04}) & Sistema PVIA & Recurso & Ficha técnica, stock y complementos habituales & Evita omisiones de accesorios en ventas técnicas manteniendo la decisión final en el vendedor (\texttt{RE-02}). \\
+Cajera-vendedora (\texttt{SH-01}) & Sistema PVIA & Cualidad & Rapidez y continuidad en mostrador (\texttt{C2}) & Permite consultar precios y emitir proformas o ventas sin demorar la fila en hora pico (11:00--15:00). \\
+Cajera-vendedora (\texttt{SH-01}) & Sistema contable (\texttt{EXT-02}) & Tarea & Emitir comprobante fiscal vigente & Mantiene la facturación tributaria en el sistema actual mientras se define la integración definitiva. \\
+Digitador (\texttt{SH-05}) & Sistema PVIA & Tarea & Registrar ingresos y cuadrar existencias & Facilita la conciliación entre existencias lógicas y perchas físicas. \\
+Gerente / Admin. (\texttt{SH-02}) & Sistema PVIA & Recurso & Reportes de ventas y rotación mensual & Sustenta decisiones de reposición y seguimiento de pedidos en 24--48 horas. \\
+Sistema PVIA & Digitador (\texttt{SH-05}) & Recurso & Catálogo técnico, atributos y sinónimos actualizados & Sin datos estructurados y depurados, la búsqueda semántica y las sugerencias pierden precisión. \\
+Sistema PVIA & Servicio IA (\texttt{EXT-01}) & Tarea & Inferir complementos y equivalencias técnicas & Procesa consultas sobre el catálogo sin envío de datos personales de clientes (LOPDP). \\
+Sistema PVIA & Sistema contable (\texttt{EXT-02}) & Recurso & Listas de precio y catálogo maestro & Garantiza coherencia entre las tres categorías de precio y el registro de ventas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Modelo de Razón Estratégica (SR)}
+
+El modelo SR abre el límite interno de los actores principales para explicitar cómo cada actor descompone sus metas y cualidades mediante enlaces de refinamiento (\emph{AND}/\emph{OR}), ejecución de tareas (\emph{means-ends}) y contribuciones (\emph{make}, \emph{help}, \emph{hurt}, \emph{break}) hacia cualidades blandas~\cite{istar20_2016,pohl2024}.
+
+\begin{table}[H]
+\centering
+\caption{Descomposición interna de actores (Modelo SR en \emph{i*} 2.0) para PVIA.}
+\label{tab:modelo-sr-istar}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.8cm}p{2.3cm}X@{}}
+\toprule
+\textbf{Actor} & \textbf{Meta / Cualidad raíz} & \textbf{Enlace \emph{i*} 2.0} & \textbf{Elementos internos y contribución} \\
+\midrule
+\textbf{Vendedor nuevo (\texttt{SH-04})} & \textbf{M1:} Atender consulta técnica.\newline \textbf{C1:} Rapidez y precisión. & Refinamiento \emph{AND} + Contribución & \textbf{T1.1:} Buscar por código o término local \emph{AND} \textbf{T1.2:} Verificar atributos y stock. Si no hay stock, \textbf{T1.3:} Consultar pedido 24--48 h (\emph{OR}). Estas tareas aportan \emph{help} a \textbf{C1}. \\
+\midrule
+\textbf{Cajera-vendedora (\texttt{SH-01})} & \textbf{M2:} Cerrar venta o proforma.\newline \textbf{C2:} Agilidad en caja. & Refinamiento \emph{AND} + Contribución & \textbf{T2.1:} Seleccionar lista de precio (final, integrador, especial) \emph{AND} \textbf{T2.2:} Confirmar ítems sin sustitución automática (\texttt{RE-02}), lo cual aporta \emph{make} a la seguridad técnica y \emph{help} a \textbf{C2}. \\
+\midrule
+\textbf{Digitador (\texttt{SH-05})} & \textbf{M3:} Mantener inventario confiable.\newline \textbf{C3:} Exactitud de stock. & Refinamiento \emph{AND} + Contribución & \textbf{T3.1:} Registrar ingresos de mercadería \emph{AND} \textbf{T3.2:} Actualizar sinónimos locales y fichas técnicas \emph{AND} \textbf{T3.3:} Ejecutar cuadre físico (\emph{make} sobre \textbf{C3}). \\
+\midrule
+\textbf{Gerente / Admin. (\texttt{SH-02})} & \textbf{M4:} Optimizar reposición.\newline \textbf{C4:} Trazabilidad. & Refinamiento \emph{AND} + Contribución & \textbf{T4.1:} Analizar reportes de rotación mensual \emph{AND} \textbf{T4.2:} Priorizar compras de alta demanda (\emph{help} sobre \textbf{C4}). \\
+\midrule
+\textbf{Sistema PVIA} & \textbf{M5:} Asistir venta e inventario.\newline \textbf{C5:} Privacidad y control. & Refinamiento \emph{AND} + Contribución & \textbf{T5.1:} Autenticar roles (\texttt{AL-8}) \emph{AND} \textbf{T5.2:} Resolver búsqueda con glosario \emph{AND} \textbf{T5.3:} Presentar sugerencias explicables sin datos personales (\emph{make} sobre \textbf{C5}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Análisis de vulnerabilidades y mitigación arquitectónica}
+
+A partir de los modelos SD y SR, se identifican dos puntos críticos de dependencia que condicionan el diseño de requisitos:
+\begin{enumerate}
+  \item \textbf{Dependencia de calidad de datos (\texttt{PVIA} $\rightarrow$ \texttt{SH-05}):} la eficacia de \texttt{M1} y \texttt{M5} depende directamente de que \texttt{SH-05} mantenga vigentes los atributos técnicos y sinónimos locales; se mitiga incorporando validaciones de campos obligatorios y bitácora de movimientos en el catálogo.
+  \item \textbf{Interoperabilidad controlada (\texttt{PVIA} $\leftrightarrow$ \texttt{EXT-01} / \texttt{EXT-02}):} ante eventuales interrupciones de red o ventanas de mantenimiento del sistema contable (5--10 minutos), la PVIA conserva la consulta local de catálogo y el registro de proformas sin bloquear el mostrador ni comprometer la regla \texttt{RE-02}.
+\end{enumerate}
