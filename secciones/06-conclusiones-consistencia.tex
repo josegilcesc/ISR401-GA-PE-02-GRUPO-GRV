@@ -1,0 +1,101 @@
+% Archivo: secciones/06-conclusiones-consistencia.tex
+% Responsable: Gilces Carranza Jose Ignacio (GA-PE-02)
+
+\section{Conclusiones del proceso de elicitacion y analisis}\label{sec:cierre-gape02}
+
+A continuacion se presentan cinco conclusiones sobre la aplicacion de las
+tecnicas de elicitacion y analisis al sistema PVIA (Plataforma de Ventas con
+Modulo de Recomendacion basado en Inteligencia Artificial para
+establecimientos de suministros electricos en Quevedo), organizadas segun la
+tecnica aplicada, los resultados obtenidos y su implicacion para el desarrollo
+de software local.
+
+\begin{enumerate}
+	\item \textbf{Modelado intencional i* 2.0 y reglas de Pohl frente a supuestos
+		de mostrador.} Se aplico el analisis de actores, dependencias estrategicas
+	(SD) y razonamiento estrategico (SR) con refinamiento AND/OR y enlaces de
+	contribucion bajo el marco de Pohl~\cite{pohl2025}. Se estructuraron los
+	roles del establecimiento (\texttt{SH-01}, \texttt{SH-02}, \texttt{SH-04},
+	\texttt{SH-05}) y el sistema PVIA con sus metas, tareas, recursos,
+	cualidades y vulnerabilidades, evitando roles de clientes finales sin
+	supervision en mostrador y motores autonomos sin control
+	humano~\cite{pohl2025,iso29148}. En el contexto de suministros electricos
+	en Quevedo, donde se emplean expresiones locales como
+	\emph{automaticos}, \emph{velas}, \emph{bomba bala} y \emph{breakers} y
+	existen demoras de cinco a diez minutos al consultar compatibilidades,
+	explicitar dependencias evita disenos alejados de la operacion real en
+	mostrador.
+	
+	\item \textbf{Control de la restriccion RE-02 sobre sustituciones y
+		complementos.} Se trazo la restriccion de negocio \texttt{RE-02} desde la
+	definicion de intenciones y flujos hacia la especificacion de casos de uso e
+	historias de usuario~\cite{iso29148,cockburn2001,cohn2004}. Se mantuvo que
+	ningun producto sustituto o equivalente se asigne o despache sin
+	confirmacion explicita del personal de mostrador, priorizando el pedido del
+	articulo exacto en veinticuatro a cuarenta y ocho horas cuando falta
+	existencia. En establecimientos locales de materiales electricos, exigir la
+	validacion humana reduce el riesgo de fallas o danos en instalaciones de
+	los clientes.
+	
+	\item \textbf{Tratamiento cautelar de la zona gris del SRI y convivencia con
+		EXT-02.} Se delimito la frontera del sistema reconociendo al sistema
+	contable y de facturacion actual (\texttt{EXT-02}) como entorno externo
+	existente y dejando en \emph{stand by} la emision directa de comprobantes
+	electronicos ante el SRI hasta validar con el prototipo y el
+	propietario~\cite{iso29148}. De este modo se evito dar por cerrados flujos
+	tributarios pendientes de definicion. En proyectos de software en Ecuador
+	que conviven con sistemas contables previos y criterios normativos en
+	revision, postergar definiciones abiertas previene retrabajo.
+	
+	\item \textbf{Anonimizacion y resguardo de evidencias bajo LOPDP.} Se aplico el
+	criterio de privacidad sobre las evidencias de campo, conservando datos
+	personales identificables, grabaciones y consentimientos firmados fuera del
+	repositorio publico y registrando unicamente codigos de rol o huellas
+	SHA-256 en los archivos correspondientes~\cite{pohl2025}. Esto evito
+	exponer cedulas, telefonos, correos o nombres reales en el repositorio
+	publico. En el desarrollo local de software, aplicar la LOPDP desde la
+	elicitacion reduce riesgos legales en etapas tempranas.
+	
+	\item \textbf{Coherencia entre modelos intencionales y de comportamiento.} Se
+	contrasto la estructura intencional del modelado i* 2.0 frente a los
+	artefactos de comportamiento (casos de uso UML, especificaciones
+	tabulares, historias de usuario con criterios BDD y caso de mal
+	uso)~\cite{omg2017,cockburn2001,cohn2004,sindre2005}. Se verifico la
+	alineacion de actores, reglas de negocio y terminologia del dominio entre
+	ambos niveles de modelado. En la practica de ingenieria de software local,
+	revisar esta correspondencia antes de implementar disminuye ambiguedades y
+	facilita la verificacion.
+\end{enumerate}
+
+\section{Inspeccion de consistencia conceptual entre modelos}\label{sec:consistencia-modelos}
+
+Para verificar que los modelos intencionales y los modelos de comportamiento
+describan el mismo sistema sin contradicciones, se contrasto la estructura de
+actores, dependencias SD y descomposiciones SR de la Seccion~\ref{sec:metas}
+frente a los casos de uso UML, las especificaciones de \texttt{CU-02},
+\texttt{CU-06} y \texttt{CU-08}, las historias \texttt{HU-01} a \texttt{HU-05}
+y el caso de mal uso
+\texttt{MU-01}~\cite{pohl2025,omg2017,cockburn2001,cohn2004,sindre2005}.
+
+\begin{table}[H]
+	\centering
+	\caption{Consistencia entre modelos intencionales (i* 2.0) y modelos de comportamiento.}
+	\label{tab:consistencia-modelos}
+	\small
+	\begin{tabularx}{\textwidth}{@{}L{2.9cm}L{5.3cm}X@{}}
+		\toprule
+		\textbf{Elemento} & \textbf{Modelo intencional (i* 2.0)} & \textbf{Modelo de comportamiento (UML / BDD / MU-01)} \\
+		\midrule
+		Actores y roles & \texttt{SH-01}, \texttt{SH-02}, \texttt{SH-04}, \texttt{SH-05} y Sistema PVIA; sin cliente final operando sin supervision en mostrador. & Vendedor de mostrador generalizado en \texttt{SH-01} y \texttt{SH-04}, \texttt{SH-02} en \texttt{CU-06} y \texttt{HU-04}, \texttt{SH-05} en \texttt{CU-05}, \texttt{CU-08} y \texttt{HU-05}. \\
+		Regla \texttt{RE-02} & Confirmacion del personal de mostrador antes de aceptar o despachar equivalencias o complementos. & \texttt{CU-02} y \texttt{HU-03} mantienen la confirmacion del vendedor y muestran equivalentes solo como apoyo sin sustituir automaticamente. \\
+		Zona gris SRI y \texttt{EXT-02} & Emision directa al SRI en \emph{stand by}; \texttt{EXT-02} modelado como entorno externo existente. & \texttt{EXT-02} participa en \texttt{CU-02} y \texttt{CU-05} para precios, venta e inventario, sin fijar emision directa definitiva al SRI. \\
+		Privacidad y permisos & Control de acceso por rol y resguardo de datos personales sin exposicion en el repositorio publico. & \texttt{CU-07} valida sesion y permisos, \texttt{CU-06} restringe reportes con datos de clientes a administracion y \texttt{MU-01} controla cambios de categoria. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Como parte del cierre del repositorio, la trazabilidad de requisitos y los
+anexos correspondientes a Jeanpierre, asi como la integracion final en
+\texttt{main.tex}, la revision de compilacion y el comprobante para el SGA a
+cargo de Jostin, quedan sujetos a su incorporacion y verificacion directa en
+el repositorio antes de la entrega.
