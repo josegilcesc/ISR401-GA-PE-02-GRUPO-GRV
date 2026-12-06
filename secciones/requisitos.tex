@@ -1,0 +1,41 @@
+﻿% ------------------------------------------------------------------
+% Requisitos crudos (Paso 2)
+% Robinson Espinoza Jeanpierre
+% ------------------------------------------------------------------
+
+\subsection{Listado de requisitos crudos}
+
+Los siguientes requisitos crudos se consolidan a partir de las entrevistas realizadas (ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, ACTA-ELI-ADM-01, ACTA-ELI-INV-01), del cuestionario aplicado y del contexto del proyecto PVIA. No están depurados ni priorizados; pueden contener solapamientos.
+
+\begin{enumerate}[label=RC-\arabic*., leftmargin=*, itemsep=2pt]
+  \item El sistema debe permitir buscar productos por código de parte.
+  \item El sistema debe permitir buscar productos por nombre técnico.
+  \item El sistema debe permitir buscar productos por sinónimos locales usados en el mostrador.
+  \item El sistema debe mostrar código, nombre técnico, unidad de medida y existencias al presentar resultados de búsqueda.
+  \item Cuando una búsqueda devuelve varias coincidencias, el sistema debe mostrar todas las opciones con sus características para que el usuario elija.
+  \item El sistema debe registrar la búsqueda realizada (usuario, fecha, criterio y resultado).
+  \item El sistema debe permitir registrar la selección de un producto para una venta o cotización.
+  \item El sistema debe consultar existencias en tiempo real antes de mostrar disponibilidad confiable al usuario.
+  \item El sistema debe advertir cuando el stock registrado no coincide con la existencia física reportada en bodega.
+  \item El sistema no debe sustituir automáticamente un producto sin confirmación explícita del vendedor (RE-02).
+  \item El sistema debe permitir al vendedor ofrecer un equivalente solo con confirmación explícita y dejando registro.
+  \item El sistema debe sugerir productos complementarios compatibles con el producto seleccionado.
+  \item Las sugerencias de complementos deben mostrar justificación técnica básica (medidas, capacidad o compatibilidad relevante).
+  \item El sistema debe validar reglas de compatibilidad (por ejemplo carga y voltaje) antes de proponer complementos.
+  \item Si un complemento no tiene existencias, el sistema debe indicarlo y permitir registrar una solicitud de pedido de 24 a 48 horas.
+  \item El sistema debe registrar la decisión del vendedor sobre cada sugerencia (aceptada o rechazada).
+  \item El sistema debe permitir registrar ingreso de mercadería en inventario.
+  \item El sistema debe permitir registrar ajuste de inventario por merma con motivo.
+  \item El sistema debe permitir el cuadre físico comparando cantidad contada con el kardex y calculando diferencia.
+  \item El sistema debe exigir confirmación antes de aplicar ajustes de inventario con diferencia relevante.
+  \item El sistema debe registrar movimientos de inventario con actor, fecha, motivo y diferencia.
+  \item El sistema debe notificar de forma asíncrona al sistema contable actual los movimientos relevantes.
+  \item El sistema debe permitir operar la búsqueda de productos con flujo rápido en hora pico.
+  \item El sistema debe funcionar con operación por teclado prioritaria en el mostrador.
+  \item El sistema debe permitir identificar productos aunque el cliente use nombres coloquiales (diccionario de sinónimos).
+  \item El sistema debe mostrar información suficiente para que el vendedor confíe en una sugerencia antes de ofrecerla al cliente.
+  \item El sistema debe registrar consultas fallidas de búsqueda (sin resultados) para análisis posterior.
+  \item El sistema debe permitir al vendedor consultar precios y condiciones según el rol y las listas vigentes del negocio.
+  \item El sistema debe permitir registrar observaciones cuando el producto físico no corresponde al registrado en sistema.
+  \item El sistema debe mantener trazabilidad de quién realizó búsquedas, sugerencias aceptadas y movimientos de inventario.
+\end{enumerate}
