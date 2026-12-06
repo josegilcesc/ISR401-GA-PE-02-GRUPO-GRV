@@ -5,37 +5,37 @@
 
 \subsection{Listado de requisitos crudos}
 
-Los siguientes requisitos crudos se consolidan a partir de las entrevistas realizadas (ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, ACTA-ELI-ADM-01, ACTA-ELI-INV-01), del cuestionario aplicado y del contexto del proyecto PVIA. No están depurados ni priorizados; pueden contener solapamientos.
+Los siguientes requisitos crudos se consolidan a partir de entrevistas semiestructuradas (ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, ACTA-ELI-ADM-01, ACTA-ELI-INV-01), del cuestionario CUE-PE2-01 aplicado a tres participantes y del contexto de la Entrega 1 del PFC. Están sin depurar; pueden solaparse. Cada ítem indica su tipo (FR = funcional, NFR = no funcional, R = restricción; la guía también menciona D para datos, que no aplica en este listado) y su fuente. No se registran requisitos crudos de tipo D en este conjunto; si aparecen en la depuración, se clasificarán entonces.
 
 \begin{enumerate}[label=RC-\arabic*., leftmargin=*, itemsep=2pt]
-  \item El sistema debe permitir buscar productos por código de parte.
-  \item El sistema debe permitir buscar productos por nombre técnico.
-  \item El sistema debe permitir buscar productos por sinónimos locales usados en el mostrador.
-  \item El sistema debe mostrar código, nombre técnico, unidad de medida y existencias al presentar resultados de búsqueda.
-  \item Cuando una búsqueda devuelve varias coincidencias, el sistema debe mostrar todas las opciones con sus características para que el usuario elija.
-  \item El sistema debe registrar la búsqueda realizada (usuario, fecha, criterio y resultado).
-  \item El sistema debe permitir registrar la selección de un producto para una venta o cotización.
-  \item El sistema debe consultar existencias en tiempo real antes de mostrar disponibilidad confiable al usuario.
-  \item El sistema debe advertir cuando el stock registrado no coincide con la existencia física reportada en bodega.
-  \item El sistema no debe sustituir automáticamente un producto sin confirmación explícita del vendedor (RE-02).
-  \item El sistema debe permitir al vendedor ofrecer un equivalente solo con confirmación explícita y dejando registro.
-  \item El sistema debe sugerir productos complementarios compatibles con el producto seleccionado.
-  \item Las sugerencias de complementos deben mostrar justificación técnica básica (medidas, capacidad o compatibilidad relevante).
-  \item El sistema debe validar reglas de compatibilidad (por ejemplo carga y voltaje) antes de proponer complementos.
-  \item Si un complemento no tiene existencias, el sistema debe indicarlo y permitir registrar una solicitud de pedido de 24 a 48 horas.
-  \item El sistema debe registrar la decisión del vendedor sobre cada sugerencia (aceptada o rechazada).
-  \item El sistema debe permitir registrar ingreso de mercadería en inventario.
-  \item El sistema debe permitir registrar ajuste de inventario por merma con motivo.
-  \item El sistema debe permitir el cuadre físico comparando cantidad contada con el kardex y calculando diferencia.
-  \item El sistema debe exigir confirmación antes de aplicar ajustes de inventario con diferencia relevante.
-  \item El sistema debe registrar movimientos de inventario con actor, fecha, motivo y diferencia.
-  \item El sistema debe notificar de forma asíncrona al sistema contable actual los movimientos relevantes.
-  \item El sistema debe permitir operar la búsqueda de productos con flujo rápido en hora pico.
-  \item El sistema debe funcionar con operación por teclado prioritaria en el mostrador.
-  \item El sistema debe permitir identificar productos aunque el cliente use nombres coloquiales (diccionario de sinónimos).
-  \item El sistema debe mostrar información suficiente para que el vendedor confíe en una sugerencia antes de ofrecerla al cliente.
-  \item El sistema debe registrar consultas fallidas de búsqueda (sin resultados) para análisis posterior.
-  \item El sistema debe permitir al vendedor consultar precios y condiciones según el rol y las listas vigentes del negocio.
-  \item El sistema debe permitir registrar observaciones cuando el producto físico no corresponde al registrado en sistema.
-  \item El sistema debe mantener trazabilidad de quién realizó búsquedas, sugerencias aceptadas y movimientos de inventario.
+  \item \textbf{[FR]} El sistema debe permitir buscar productos por código de parte. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, guía ENT-PE2-01.}
+  \item \textbf{[FR]} El sistema debe permitir buscar productos por nombre técnico. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, guía ENT-PE2-01.}
+  \item \textbf{[FR]} El sistema debe permitir buscar productos por sinónimos locales usados en el mostrador. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, cuestionario CUE-PE2-01 (A8, B5).}
+  \item \textbf{[FR]} El sistema debe mostrar código, nombre técnico, unidad de medida y existencias al presentar resultados de búsqueda. \textit{Fuente: entrevistas CAJ-01, cuestionario CUE-PE2-01 (A4).}
+  \item \textbf{[FR]} Cuando una búsqueda devuelve varias coincidencias, el sistema debe mostrar todas las opciones con sus características para que el usuario elija. \textit{Fuente: entrevistas CAJ-01 y CAJ-02.}
+  \item \textbf{[FR]} El sistema debe registrar la búsqueda realizada (usuario, fecha, criterio y resultado). \textit{Fuente: entrevistas CAJ-01 y ADM-01.}
+  \item \textbf{[FR]} El sistema debe permitir registrar la selección de un producto para una venta o cotización. \textit{Fuente: entrevista CAJ-01.}
+  \item \textbf{[FR]} El sistema debe consultar existencias en tiempo real antes de mostrar disponibilidad confiable al usuario. \textit{Fuente: entrevistas CAJ-01 y ADM-01, cuestionario CUE-PE2-01 (A5).}
+  \item \textbf{[FR]} El sistema debe advertir cuando el stock registrado no coincide con la existencia física reportada en bodega. \textit{Fuente: cuestionario CUE-PE2-01 (A5), entrevista ADM-01.}
+  \item \textbf{[R]} El sistema no debe sustituir automáticamente un producto sin confirmación explícita del vendedor (RE-02). \textit{Fuente: RE-02, entrevistas ADM-01 y CAJ-01.}
+  \item \textbf{[FR]} El sistema debe permitir al vendedor ofrecer un equivalente solo con confirmación explícita y dejando registro. \textit{Fuente: RE-02, entrevista CAJ-01.}
+  \item \textbf{[FR]} El sistema debe sugerir productos complementarios compatibles con el producto seleccionado. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, cuestionario CUE-PE2-01 (A6).}
+  \item \textbf{[NFR]} Las sugerencias de complementos deben indicar medidas, capacidad o compatibilidad relevante para generar confianza. \textit{Fuente: cuestionario CUE-PE2-01 (A9), entrevistas CAJ-01.}
+  \item \textbf{[NFR]} El sistema debe aplicar reglas de compatibilidad (por ejemplo carga y voltaje) antes de proponer complementos. \textit{Fuente: entrevistas CAJ-01, contexto E1 PVIA.}
+  \item \textbf{[FR]} Si un complemento no tiene existencias, el sistema debe indicarlo y permitir registrar una solicitud de pedido de 24 a 48 horas. \textit{Fuente: entrevista CAJ-01, RE-02.}
+  \item \textbf{[FR]} El sistema debe registrar la decisión del vendedor sobre cada sugerencia (aceptada o rechazada). \textit{Fuente: entrevista CAJ-01.}
+  \item \textbf{[FR]} El sistema debe permitir registrar ingreso de mercadería en inventario. \textit{Fuente: entrevista ADM-01, ACTA-ELI-INV-01.}
+  \item \textbf{[FR]} El sistema debe permitir registrar ajuste de inventario por merma con motivo. \textit{Fuente: entrevista ADM-01, ACTA-ELI-INV-01.}
+  \item \textbf{[FR]} El sistema debe permitir el cuadre físico comparando cantidad contada con el kardex y calculando diferencia. \textit{Fuente: entrevista ADM-01, ACTA-ELI-INV-01.}
+  \item \textbf{[FR]} El sistema debe exigir confirmación antes de aplicar ajustes de inventario con diferencia relevante. \textit{Fuente: entrevista ADM-01.}
+  \item \textbf{[FR]} El sistema debe registrar movimientos de inventario con actor, fecha, motivo y diferencia. \textit{Fuente: entrevista ADM-01, ACTA-ELI-INV-01.}
+  \item \textbf{[FR]} El sistema debe notificar de forma asíncrona al sistema contable actual los movimientos relevantes. \textit{Fuente: entrevista ADM-01, contexto EXT-02.}
+  \item \textbf{[NFR]} El sistema debe permitir una búsqueda de productos con respuesta ágil durante la hora pico. \textit{Fuente: cuestionario CUE-PE2-01 (B2), entrevista CAJ-01.}
+  \item \textbf{[NFR]} La interfaz de búsqueda debe priorizar la operación por teclado en el mostrador. \textit{Fuente: entrevista CAJ-02, cuestionario CUE-PE2-01 (B6).}
+  \item \textbf{[FR]} El sistema debe reconocer nombres coloquiales mediante un diccionario de sinónimos editable. \textit{Fuente: cuestionario CUE-PE2-01 (A8, B5), entrevistas CAJ-01 y CAJ-02.}
+  \item \textbf{[NFR]} Las sugerencias deben mostrar información suficiente para que el vendedor confíe antes de ofrecerlas al cliente. \textit{Fuente: cuestionario CUE-PE2-01 (A9, B3).}
+  \item \textbf{[FR]} El sistema debe registrar consultas de búsqueda sin resultados para análisis posterior. \textit{Fuente: entrevista ADM-01.}
+  \item \textbf{[FR]} El sistema debe mostrar precios y condiciones según rol y listas vigentes definidas por el negocio. \textit{Fuente: entrevista ADM-01.}
+  \item \textbf{[FR]} El sistema debe permitir registrar observaciones cuando el producto físico no coincide con lo registrado. \textit{Fuente: entrevista ADM-01, cuestionario CUE-PE2-01 (A5).}
+  \item \textbf{[FR]} El sistema debe mantener trazabilidad de búsquedas, sugerencias aceptadas y movimientos de inventario. \textit{Fuente: entrevistas ADM-01 y ACTA-ELI-INV-01.}
 \end{enumerate}
