@@ -165,46 +165,92 @@ Registro & Cada participante se identifica con un código (ENT-PE2-XX o CUE-PE2-
 \hline
 \end{longtable}
 
-El tratamiento de los datos sigue la Ley Orgánica de Protección de Datos Personales. Los consentimientos firmados y los audios se custodian fuera del repositorio público; en el repositorio solo se publican las transcripciones anonimizadas y, si hace falta verificar un archivo, su hash SHA-256. Los datos personales de los participantes no se publican en este repositorio.
+El tratamiento de los datos sigue la Ley Orgánica de Protección de Datos Personales. Los consentimientos firmados y los audios se custodian fuera del repositorio público; en el repositorio solo se publican materiales anonimizados y, cuando se requiera verificación, se registra la huella SHA-256 del archivo correspondiente sin exponer datos personales. El consentimiento de ACTA-ELI-INV-01 contenía datos personales y fue retirado del repositorio público; su huella SHA-256 se registrará aquí una vez calculada a partir del archivo custodiado (pendiente).
 
 \subsection{Ejecución del Paso 2}
 
-Se aplicaron las técnicas planificadas. Se realizaron entrevistas semiestructuradas con personal del local; las transcripciones y consentimientos de las sesiones ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, ACTA-ELI-ADM-01 y ACTA-ELI-INV-01 se conservan en la carpeta \texttt{anexos/} del repositorio. El cuestionario CUE-PE2-01 se aplicó a tres participantes (un miembro del personal de mostrador y dos clientes); los resultados se tabulan a continuación. La sesión de brainstorming grupal quedó pendiente de registro formal en esta entrega.
+Se aplicaron las dos técnicas planificadas. Se realizó una entrevista semiestructurada al digitador de inventario (SH-05), con consentimiento informado; en la carpeta \texttt{anexos/} del repositorio se conserva únicamente la transcripción anonimizada correspondiente (ACTA-ELI-SH-05). El consentimiento de la sesión ACTA-ELI-INV-01 contenía datos personales y fue retirado del repositorio público (custodiado fuera); se registrará su huella SHA-256 cuando se disponga del archivo verificado (pendiente). El cuestionario digital se aplicó en Google Forms con tres versiones, una por perfil (administrador, cajeros y clientes), y lo respondieron siete participantes, identificados solo por un código: AD01; CJ01 y CJ02; y CL01 a CL04. Todos marcaron la aceptación de participar antes de responder. Las preguntas cerradas usan una escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo).
 
-\subsubsection*{Tabulación del cuestionario (respuestas registradas)}
+\subsubsection*{Tabulación del cuestionario: preguntas cerradas}
 
-\textbf{Bloque A — Participante 1 (personal de mostrador, 1 a 2 años de experiencia).}
-\begin{itemize}
-  \item A2: 6 a 10 consultas técnicas por día (con picos mayores en jornadas de instalación).
-  \item A3: 4/5 (orienta casi siempre; consulta antes de afirmar en casos muy específicos).
-  \item A4: 3/5 (depende de la organización de categorías).
-  \item A5: 5/5 (la diferencia entre stock del sistema y percha retrasa; hay que revisar bodega o consultar a un compañero).
-  \item A6: 4/5 (ofrecer complementos es parte de la atención; ejemplo: lámpara con foco o accesorios).
-  \item A7: ofrece un equivalente cuando tiene características adecuadas para lo que necesita el cliente.
-  \item A8 (nombres locales / técnicos): ``cable gemelo'' / conductor dúplex; ``breaker'' / interruptor termomagnético; ``toma doble'' / tomacorriente doble.
-  \item A9: desconfía si la sugerencia no indica medidas, capacidad o compatibilidad y se ofrece solo por semejanza del nombre.
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Respuestas del administrador (escala 1 a 5).}
+\label{tab:cue-ad}
+\begin{tabular}{|L{1.6cm}|L{11.3cm}|C{1.3cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Ítem} & \textbf{Afirmación} & \textbf{AD01}\\ \hline
+Q-AD01 & La información sobre la disponibilidad de los productos es fácil de obtener. & 5\\ \hline
+Q-AD02 & La información técnica de los productos es suficiente para elegir el material adecuado. & 4\\ \hline
+Q-AD03 & Las existencias del sistema coinciden con el inventario físico. & 5\\ \hline
+Q-AD04 & Dispongo de información suficiente para decidir cuándo reponer mercadería. & 4\\ \hline
+Q-AD05 & Los reportes actuales me permiten supervisar las ventas. & 5\\ \hline
+Q-AD06 & Puedo consultar los precios de las categorías de clientes. & 4\\ \hline
+Q-AD07 & El procedimiento actual de pedidos a proveedores es adecuado. & 4\\ \hline
+Q-AD08 & Confiaría en una sugerencia de productos generada con IA si un vendedor la revisa. & 3\\ \hline
+\end{tabular}
+\end{table}
 
-\textbf{Bloque B — Participante 2 (cliente técnico o electricista).}
-\begin{itemize}
-  \item B1: técnico o electricista.
-  \item B2: 3/5 (rápido cuando saben dónde está el material; se demora si buscan en varias partes).
-  \item B3: 4/5 (orientación adecuada, especialmente al explicar el uso de la instalación).
-  \item B4: prefiere un equivalente, pero revisando que soporte las mismas condiciones de trabajo.
-  \item B5: pidió ``cable número doce'' (nombre usado por costumbre).
-  \item B6: mejoraría el orden de productos y la confirmación rápida de existencia en bodega, no solo en el sistema.
-  \item B7: regresó una vez por falta de complementos.
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Respuestas de los cajeros (escala 1 a 5).}
+\label{tab:cue-cj}
+\begin{tabular}{|L{1.6cm}|L{10.1cm}|C{1.2cm}|C{1.2cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Ítem} & \textbf{Afirmación} & \textbf{CJ01} & \textbf{CJ02}\\ \hline
+Q-CJ01 & La información sobre la disponibilidad de los productos es fácil de obtener. & 4 & 4\\ \hline
+Q-CJ02 & La información técnica de los productos es suficiente para elegir el material adecuado. & 4 & 4\\ \hline
+Q-CJ03 & Encuentro rápidamente un producto cuando el cliente usa un nombre coloquial. & 1 & 5\\ \hline
+Q-CJ04 & Puedo consultar el precio sin interrumpir la atención. & 4 & 5\\ \hline
+Q-CJ05 & El proceso actual de facturación me permite atender con fluidez. & 4 & 5\\ \hline
+Q-CJ06 & Me resulta fácil encontrar información cuando tengo una duda técnica. & 1 & 5\\ \hline
+Q-CJ07 & Es fácil identificar los complementos que necesita el cliente. & 1 & 4\\ \hline
+Q-CJ08 & Confiaría en una sugerencia de productos generada con IA si un vendedor la revisa. & 4 & 5\\ \hline
+\end{tabular}
+\end{table}
 
-\textbf{Bloque B — Participante 3 (cliente para el hogar).}
-\begin{itemize}
-  \item B1: para el hogar.
-  \item B2: 4/5 (atención sin mucha espera, aunque explicó dos veces lo que buscaba).
-  \item B3: 3/5 (ayuda útil, pero conviene explicar en palabras sencillas para qué sirve cada producto).
-  \item B4: espera 24 a 48 horas por el producto exacto si no es urgente.
-  \item B5: pidió ``llave de luz'' por uso habitual.
-  \item B6: mostrar foto o ejemplo del producto para reconocerlo; a veces no se conoce el nombre técnico.
-  \item B7: nunca regresó por falta de complementos.
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Respuestas de los clientes (escala 1 a 5).}
+\label{tab:cue-cl}
+\begin{tabular}{|L{1.6cm}|L{7.9cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Ítem} & \textbf{Afirmación} & \textbf{CL01} & \textbf{CL02} & \textbf{CL03} & \textbf{CL04}\\ \hline
+Q-CL01 & La disponibilidad de los productos es fácil de conocer. & 4 & 3 & 3 & 4\\ \hline
+Q-CL02 & La información técnica es suficiente para elegir el material. & 3 & 5 & 4 & 4\\ \hline
+Q-CL03 & Me resulta fácil explicar al vendedor qué material necesito. & 5 & 4 & 3 & 3\\ \hline
+Q-CL04 & Puedo comparar opciones de productos antes de comprar. & 4 & 4 & 3 & 3\\ \hline
+Q-CL05 & Conozco el precio antes de decidir la compra. & 5 & 5 & 5 & 5\\ \hline
+Q-CL06 & El tiempo de espera para ser atendido es adecuado. & 4 & 2 & 3 & 3\\ \hline
+Q-CL07 & La asesoría que recibo me ayuda a elegir el producto. & 4 & 3 & 3 & 4\\ \hline
+Q-CL08 & Confiaría en una sugerencia generada con IA si un vendedor la revisa. & 3 & 4 & 4 & 4\\ \hline
+\end{tabular}
+\end{table}
 
-En conjunto, las respuestas refuerzan tres puntos ya señalados en el contexto: la búsqueda se complica cuando el stock del sistema no coincide con la percha, los nombres coloquiales generan ambigüedad y la confianza en sugerencias depende de que se indiquen medidas, capacidad o compatibilidad.
+\subsubsection*{Tabulación del cuestionario: preguntas abiertas}
+
+\begin{longtable}{|L{1.6cm}|L{4.4cm}|L{8.8cm}|}
+\caption{Resumen de las respuestas abiertas.}\label{tab:cue-abiertas}\\
+\hline
+\rowcolor{cabecera}\textbf{Perfil} & \textbf{Pregunta} & \textbf{Respuestas}\\ \hline
+\endfirsthead
+\hline
+\rowcolor{cabecera}\textbf{Perfil} & \textbf{Pregunta} & \textbf{Respuestas}\\ \hline
+\endhead
+AD01 & Información para decidir compras y reposición (Q-AD09) & Información verbal de los vendedores sobre lo que hay en bodega; en ciertas épocas del año aumenta los pedidos de productos específicos.\\ \hline
+AD01 & Reporte prioritario (Q-AD10) & El reporte de ventas, para saber cuándo hay dinero disponible para pagar a los proveedores que entregan a crédito.\\ \hline
+AD01 & Dificultades con proveedores (Q-AD11) & Ninguna por ahora, por la confianza construida con los proveedores.\\ \hline
+AD01 & Riesgo a controlar con un módulo de recomendaciones (Q-AD12) & Que funcione de verdad y no genere problemas con los clientes.\\ \hline
+CJ01, CJ02 & Tiempo para resolver una consulta técnica (Q-CJ09) & CJ01: de 5 a 10 minutos. CJ02: inmediato si el técnico está en el local; si no, de 10 a 15 minutos.\\ \hline
+CJ01, CJ02 & Nombres coloquiales que confunden (Q-CJ10) & CJ01: cables pedidos sin especificar el calibre. CJ02: ninguno por ahora.\\ \hline
+CJ01, CJ02 & Qué hace si el producto no está disponible (Q-CJ11) & CJ01: si el cliente lo desea, se hace el pedido al proveedor con un anticipo del 50\,\% del cliente. CJ02: informa que no hay y recomienda en ese momento un producto alternativo.\\ \hline
+CJ01, CJ02 & Cambio prioritario en el mostrador (Q-CJ12) & CJ01: que se respeten los precios sugeridos y no se cambien. CJ02: ninguno por ahora.\\ \hline
+CL01 a CL04 & Nombre con que piden un material habitual (Q-CL09) & Cinta aislante; cable gemelo; cables conductores; cables de cobre o aluminio o TTU.\\ \hline
+CL01 a CL04 & Qué hacen si el producto no está disponible (Q-CL10) & Buscan una alternativa similar o van a otro establecimiento (tres); uno pregunta por otras opciones en el mismo local.\\ \hline
+CL01 a CL04 & Complemento olvidado en una compra anterior (Q-CL11) & Empalmes, interruptores y cinta aislante; una de las cuatro respuestas no menciona un complemento.\\ \hline
+CL01 a CL04 & Forma de pago preferida (Q-CL12) & Efectivo (tres) y transferencia (dos); un cliente usa ambas.\\ \hline
+\end{longtable}
+
+\subsubsection*{Lectura de los resultados}
+
+La muestra es pequeña (siete participantes y un solo administrador), por lo que los resultados son indicativos y no permiten generalizar. Aun así, coinciden en cuatro puntos. Primero, encontrar productos pedidos con nombres coloquiales depende de la experiencia: CJ01 calificó con 1 la búsqueda por nombre coloquial, el acceso a información técnica y la identificación de complementos, mientras CJ02 los calificó con 5 y 4. Segundo, los clientes olvidan complementos de uso frecuente. Tercero, cuando falta un producto el cliente se va a otro local, lo que hace valiosa la opción de pedido. Cuarto, la confianza en una sugerencia de IA revisada por un vendedor es moderada (de 3 a 5). También aparece un posible conflicto: CJ02 recomienda un producto alternativo en el momento, mientras la restricción RE-02 de la PVIA exige que ninguna sugerencia sustituya la decisión del vendedor.
