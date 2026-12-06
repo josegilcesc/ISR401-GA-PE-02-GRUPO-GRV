@@ -1,26 +1,26 @@
-﻿% ------------------------------------------------------------------
+% ------------------------------------------------------------------
 % Requisitos crudos (Paso 2)
 % Robinson Espinoza Jeanpierre
 % ------------------------------------------------------------------
 
 \subsection{Listado de requisitos crudos}
 
-Los siguientes requisitos crudos se consolidan a partir de entrevistas semiestructuradas (ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, ACTA-ELI-ADM-01, ACTA-ELI-INV-01), del cuestionario CUE-PE2-01 aplicado a tres participantes y del contexto de la Entrega 1 del PFC. Están sin depurar; pueden solaparse. Cada ítem indica su tipo (FR = funcional, NFR = no funcional, R = restricción; la guía también menciona D para datos, que no aplica en este listado) y su fuente. No se registran requisitos crudos de tipo D en este conjunto; si aparecen en la depuración, se clasificarán entonces.
+Los siguientes requisitos crudos se consolidan a partir de la entrevista al digitador de inventario de esta práctica (ACTA-ELI-INV-01), del cuestionario CUE-PE2-01 aplicado a siete participantes (AD01, CJ01, CJ02 y CL01 a CL04, códigos Q-AD, Q-CJ y Q-CL de la Sección~ef{sec:evidencias}) y de las entrevistas de la Entrega 1 del PFC (ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02 y ACTA-ELI-ADM-01). Están sin depurar; pueden solaparse. Cada ítem indica su tipo (FR = funcional, NFR = no funcional, R = restricción; la guía también menciona D para datos, que no aplica en este listado) y su fuente. No se registran requisitos crudos de tipo D en este conjunto; si aparecen en la depuración, se clasificarán entonces.
 
 \begin{enumerate}[label=RC-\arabic*., leftmargin=*, itemsep=2pt]
   \item \textbf{[FR]} El sistema debe permitir buscar productos por código de parte. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, guía ENT-PE2-01.}
   \item \textbf{[FR]} El sistema debe permitir buscar productos por nombre técnico. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, guía ENT-PE2-01.}
-  \item \textbf{[FR]} El sistema debe permitir buscar productos por sinónimos locales usados en el mostrador. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, cuestionario CUE-PE2-01 (A8, B5).}
-  \item \textbf{[FR]} El sistema debe mostrar código, nombre técnico, unidad de medida y existencias al presentar resultados de búsqueda. \textit{Fuente: entrevistas CAJ-01, cuestionario CUE-PE2-01 (A4).}
+  \item \textbf{[FR]} El sistema debe permitir buscar productos por sinónimos locales usados en el mostrador. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, cuestionario CUE-PE2-01 (Q-CJ03, Q-CJ10, Q-CL09).}
+  \item \textbf{[FR]} El sistema debe mostrar código, nombre técnico, unidad de medida y existencias al presentar resultados de búsqueda. \textit{Fuente: entrevistas CAJ-01, cuestionario CUE-PE2-01 (Q-CJ02, Q-CL02).}
   \item \textbf{[FR]} Cuando una búsqueda devuelve varias coincidencias, el sistema debe mostrar todas las opciones con sus características para que el usuario elija. \textit{Fuente: entrevistas CAJ-01 y CAJ-02.}
   \item \textbf{[FR]} El sistema debe registrar la búsqueda realizada (usuario, fecha, criterio y resultado). \textit{Fuente: entrevistas CAJ-01 y ADM-01.}
   \item \textbf{[FR]} El sistema debe permitir registrar la selección de un producto para una venta o cotización. \textit{Fuente: entrevista CAJ-01.}
-  \item \textbf{[FR]} El sistema debe consultar existencias en tiempo real antes de mostrar disponibilidad confiable al usuario. \textit{Fuente: entrevistas CAJ-01 y ADM-01, cuestionario CUE-PE2-01 (A5).}
-  \item \textbf{[FR]} El sistema debe advertir cuando el stock registrado no coincide con la existencia física reportada en bodega. \textit{Fuente: cuestionario CUE-PE2-01 (A5), entrevista ADM-01.}
+  \item \textbf{[FR]} El sistema debe consultar existencias en tiempo real antes de mostrar disponibilidad confiable al usuario. \textit{Fuente: entrevistas CAJ-01 y ADM-01, cuestionario CUE-PE2-01 (Q-AD09).}
+  \item \textbf{[FR]} El sistema debe advertir cuando el stock registrado no coincide con la existencia física reportada en bodega. \textit{Fuente: cuestionario CUE-PE2-01 (Q-AD09), entrevista ADM-01.}
   \item \textbf{[R]} El sistema no debe sustituir automáticamente un producto sin confirmación explícita del vendedor (RE-02). \textit{Fuente: RE-02, entrevistas ADM-01 y CAJ-01.}
   \item \textbf{[FR]} El sistema debe permitir al vendedor ofrecer un equivalente solo con confirmación explícita y dejando registro. \textit{Fuente: RE-02, entrevista CAJ-01.}
-  \item \textbf{[FR]} El sistema debe sugerir productos complementarios compatibles con el producto seleccionado. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, cuestionario CUE-PE2-01 (A6).}
-  \item \textbf{[NFR]} Las sugerencias de complementos deben indicar medidas, capacidad o compatibilidad relevante para generar confianza. \textit{Fuente: cuestionario CUE-PE2-01 (A9), entrevistas CAJ-01.}
+  \item \textbf{[FR]} El sistema debe sugerir productos complementarios compatibles con el producto seleccionado. \textit{Fuente: entrevistas CAJ-01 y CAJ-02, cuestionario CUE-PE2-01 (Q-CJ07, Q-CL11).}
+  \item \textbf{[NFR]} Las sugerencias de complementos deben indicar medidas, capacidad o compatibilidad relevante para generar confianza. \textit{Fuente: cuestionario CUE-PE2-01 (Q-CJ08, Q-CL08, Q-AD12), entrevistas CAJ-01.}
   \item \textbf{[NFR]} El sistema debe aplicar reglas de compatibilidad (por ejemplo carga y voltaje) antes de proponer complementos. \textit{Fuente: entrevistas CAJ-01, contexto E1 PVIA.}
   \item \textbf{[FR]} Si un complemento no tiene existencias, el sistema debe indicarlo y permitir registrar una solicitud de pedido de 24 a 48 horas. \textit{Fuente: entrevista CAJ-01, RE-02.}
   \item \textbf{[FR]} El sistema debe registrar la decisión del vendedor sobre cada sugerencia (aceptada o rechazada). \textit{Fuente: entrevista CAJ-01.}
@@ -30,12 +30,12 @@ Los siguientes requisitos crudos se consolidan a partir de entrevistas semiestru
   \item \textbf{[FR]} El sistema debe exigir confirmación antes de aplicar ajustes de inventario con diferencia relevante. \textit{Fuente: entrevista ADM-01.}
   \item \textbf{[FR]} El sistema debe registrar movimientos de inventario con actor, fecha, motivo y diferencia. \textit{Fuente: entrevista ADM-01, ACTA-ELI-INV-01.}
   \item \textbf{[FR]} El sistema debe notificar de forma asíncrona al sistema contable actual los movimientos relevantes. \textit{Fuente: entrevista ADM-01, contexto EXT-02.}
-  \item \textbf{[NFR]} El sistema debe permitir una búsqueda de productos con respuesta ágil durante la hora pico. \textit{Fuente: cuestionario CUE-PE2-01 (B2), entrevista CAJ-01.}
-  \item \textbf{[NFR]} La interfaz de búsqueda debe priorizar la operación por teclado en el mostrador. \textit{Fuente: entrevista CAJ-02, cuestionario CUE-PE2-01 (B6).}
-  \item \textbf{[FR]} El sistema debe reconocer nombres coloquiales mediante un diccionario de sinónimos editable. \textit{Fuente: cuestionario CUE-PE2-01 (A8, B5), entrevistas CAJ-01 y CAJ-02.}
-  \item \textbf{[NFR]} Las sugerencias deben mostrar información suficiente para que el vendedor confíe antes de ofrecerlas al cliente. \textit{Fuente: cuestionario CUE-PE2-01 (A9, B3).}
+  \item \textbf{[NFR]} El sistema debe permitir una búsqueda de productos con respuesta ágil durante la hora pico. \textit{Fuente: cuestionario CUE-PE2-01 (Q-CJ09, Q-CL06), entrevista CAJ-01.}
+  \item \textbf{[NFR]} La interfaz de búsqueda debe priorizar la operación por teclado en el mostrador. \textit{Fuente: entrevista CAJ-02.}
+  \item \textbf{[FR]} El sistema debe reconocer nombres coloquiales mediante un diccionario de sinónimos editable. \textit{Fuente: cuestionario CUE-PE2-01 (Q-CJ03, Q-CJ10, Q-CL09), entrevistas CAJ-01 y CAJ-02.}
+  \item \textbf{[NFR]} Las sugerencias deben mostrar información suficiente para que el vendedor confíe antes de ofrecerlas al cliente. \textit{Fuente: cuestionario CUE-PE2-01 (Q-AD12, Q-CL07, Q-CL08).}
   \item \textbf{[FR]} El sistema debe registrar consultas de búsqueda sin resultados para análisis posterior. \textit{Fuente: entrevista ADM-01.}
   \item \textbf{[FR]} El sistema debe mostrar precios y condiciones según rol y listas vigentes definidas por el negocio. \textit{Fuente: entrevista ADM-01.}
-  \item \textbf{[FR]} El sistema debe permitir registrar observaciones cuando el producto físico no coincide con lo registrado. \textit{Fuente: entrevista ADM-01, cuestionario CUE-PE2-01 (A5).}
+  \item \textbf{[FR]} El sistema debe permitir registrar observaciones cuando el producto físico no coincide con lo registrado. \textit{Fuente: entrevista ADM-01, cuestionario CUE-PE2-01 (Q-AD09).}
   \item \textbf{[FR]} El sistema debe mantener trazabilidad de búsquedas, sugerencias aceptadas y movimientos de inventario. \textit{Fuente: entrevistas ADM-01 y ACTA-ELI-INV-01.}
 \end{enumerate}
